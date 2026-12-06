@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resumen de tu Pedido | La Feria del Gamer</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & Rajdhani -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Rajdhani:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    window.tailwind = window.tailwind || {};
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              cyan: '#32c9e8',
+              cyanDark: '#1aa3be',
+              dark: '#07090e',
+              card: '#0c1220',
+              cardHover: '#11182c',
+              border: 'rgba(255, 255, 255, 0.08)'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            gamer: ['Rajdhani', 'sans-serif'],
+          },
+          boxShadow: {
+            'glow-cyan': '0 0 25px -4px rgba(50, 201, 232, 0.55)',
+            'glow-cyan-sm': '0 0 12px -2px rgba(50, 201, 232, 0.45)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #07090e;
+      color: #f1f5f9;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .section-tag-bar {
+      display: inline-block;
+      width: 4px;
+      height: 1.25em;
+      background-color: #32c9e8;
+      border-radius: 9999px;
+      margin-right: 0.65rem;
+      vertical-align: middle;
+      box-shadow: 0 0 12px #32c9e8;
+    }
+    .btn-shimmer {
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-shimmer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -150%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.3),
+        transparent
+      );
+      transform: skewX(-25deg);
+      transition: 0.75s;
+    }
+    .btn-shimmer:hover::before {
+      left: 150%;
+    }
+  </style>
+</head>
+
+<body class="selection:bg-[#32c9e8] selection:text-black flex flex-col justify-between">
+
+  <!-- CABECERA PRINCIPAL RESPONSIVA CON LOGO OFICIAL -->
+  <header class="border-b border-white/10 bg-[#07090e]/95 backdrop-blur-xl sticky top-0 z-40">
+    <div class="max-w-4xl mx-auto px-3 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
+      
+      <!-- LOGOTIPO OFICIAL ADAPTABLE -->
+      <a href="LAFERIADELGAMER-PAGINA.html" class="flex items-center gap-2 sm:gap-3 group shrink min-w-0 focus:outline-none cursor-pointer">
+        <div class="w-8 h-8 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center transition-transform duration-300 group-hover:scale-105 shrink-0 overflow-hidden">
+          <img src="images/logo-lfg.webp" alt="Logo La Feria del Gamer" class="w-full h-full object-contain">
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span class="font-gamer font-bold text-xs sm:text-lg lg:text-xl tracking-wider text-white uppercase group-hover:text-[#32c9e8] transition-colors truncate">
+            LA FERIA <span class="text-[#32c9e8]">DEL GAMER</span>
+          </span>
+          <span class="text-[9px] tracking-widest text-slate-400 font-medium -mt-1 hidden sm:block truncate">
+            COMPROBANTE DE PEDIDO
+          </span>
+        </div>
+      </a>
+
+      <!-- ENLACE VOLVER A LA TIENDA -->
+      <a href="LAFERIADELGAMER-PAGINA.html" class="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl bg-[#0d1322] border border-white/10 hover:border-[#32c9e8] text-[11px] sm:text-xs font-gamer font-bold tracking-wider text-slate-200 hover:text-[#32c9e8] uppercase transition shadow cursor-pointer shrink-0">
+        <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+        <span class="hidden sm:inline">Volver a la Tienda</span>
+        <span class="sm:hidden">Volver</span>
+      </a>
+
+    </div>
+  </header>
+
+  <!-- CONTENEDOR PRINCIPAL: RESUMEN DE LA ORDEN -->
+  <main class="max-w-3xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-6">
+
+    <!-- MENSAJE DE AGRADECIMIENTO OFICIAL POR LA COMPRA -->
+    <div class="p-4 sm:p-5 rounded-3xl bg-gradient-to-r from-[#0c1a2e] via-[#0c1220] to-[#07090e] border border-[#32c9e8]/30 shadow-lg flex items-center gap-4">
+      <div class="w-12 h-12 rounded-2xl bg-[#32c9e8]/15 border border-[#32c9e8]/30 flex items-center justify-center text-2xl shrink-0 shadow-glow-cyan-sm">
+        🎮
+      </div>
+      <div class="space-y-0.5">
+        <span class="text-[10px] font-gamer font-bold tracking-widest text-[#32c9e8] uppercase">
+          COMUNIDAD LA FERIA DEL GAMER
+        </span>
+        <h3 class="font-gamer font-bold text-base sm:text-lg text-white uppercase tracking-wider">
+          ¡Muchas gracias por tu compra y confianza!
+        </h3>
+        <p class="text-xs text-slate-300 leading-relaxed">
+          Tu recarga ha sido procesada con éxito por nuestro sistema. Aquí puedes consultar y guardar todos los detalles de tu comprobante.
+        </p>
+      </div>
+    </div>
+
+    <!-- TARJETA PRINCIPAL: RESUMEN DE LA ORDEN -->
+    <div class="bg-[#0c1220] border border-white/10 rounded-3xl overflow-hidden shadow-2xl relative">
+      
+      <!-- CABECERA DEL RESUMEN CON ESTADO DINÁMICO -->
+      <div id="statusBannerBox" class="p-6 border-b border-white/10 bg-gradient-to-r from-emerald-950/40 via-[#0c1220] to-[#07090e] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        
+        <div class="flex items-center gap-4">
+          <!-- Icono de Estado Dinámico -->
+          <div id="statusIconBox" class="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          </div>
+          <div>
+            <span class="text-[10px] font-gamer font-bold uppercase tracking-widest text-slate-400 block">ESTADO DEL PEDIDO</span>
+            <h2 id="statusTitleText" class="font-gamer font-bold text-xl sm:text-2xl text-white uppercase tracking-wider">
+              ¡RECARGA COMPLETADA!
+            </h2>
+            <p id="statusDescriptionText" class="text-xs text-slate-300 mt-0.5">
+              Tu pago fue conciliado y los diamantes han sido acreditados a tu ID exitosamente.
+            </p>
+          </div>
+        </div>
+
+        <!-- Badge de Código de Orden con Botón de Copiar -->
+        <div class="self-start sm:self-center shrink-0">
+          <button 
+            type="button" 
+            onclick="copyOrderCode()" 
+            class="px-3.5 py-2 rounded-xl bg-[#07090e] border border-white/15 hover:border-[#32c9e8] text-xs font-mono font-bold text-[#32c9e8] flex items-center gap-2 transition cursor-pointer"
+            title="Copiar código de orden"
+          >
+            <span id="displayOrderCode">#LFG-849201</span>
+            <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- CUERPO DEL RESUMEN: FICHA TÉCNICA LIMPIA -->
+      <div class="p-6 space-y-5">
+        
+        <!-- Fila Destacada: Producto & Monto Formateado -->
+        <div class="p-4 rounded-2xl bg-[#07090e] border border-[#32c9e8]/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-inner">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-[#32c9e8]/15 border border-[#32c9e8]/30 flex items-center justify-center text-lg shrink-0">
+              💎
+            </div>
+            <div>
+              <span id="displayProductName" class="font-gamer font-bold text-base text-white uppercase tracking-wider block">Free Fire</span>
+              <span id="displayPackageName" class="text-xs text-[#32c9e8] font-semibold block -mt-0.5">100+10 Diamantes</span>
+            </div>
+          </div>
+          
+          <div class="text-left sm:text-right border-t sm:border-t-0 border-white/10 pt-2 sm:pt-0">
+            <span class="text-[10px] text-slate-400 block uppercase font-gamer">Monto Pagado:</span>
+            <strong id="displayTotalPaid" class="font-gamer font-bold text-xl sm:text-2xl text-emerald-400 tracking-wider">
+              82,42 Bs.
+            </strong>
+          </div>
+        </div>
+
+        <!-- Grilla de Detalles de Cuenta y Pago -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs">
+          
+          <!-- ID / UID de Jugador -->
+          <div class="p-3.5 rounded-2xl bg-[#07090e] border border-white/10 space-y-1">
+            <span class="text-[10px] font-gamer font-bold uppercase tracking-wider text-slate-400 block">ID / UID Destino:</span>
+            <strong id="displayPlayerId" class="text-white font-mono text-sm tracking-wider block">2849104821</strong>
+          </div>
+
+          <!-- Nombre / Nick Verificado -->
+          <div class="p-3.5 rounded-2xl bg-[#07090e] border border-white/10 space-y-1">
+            <span class="text-[10px] font-gamer font-bold uppercase tracking-wider text-slate-400 block">Nombre del Cliente / Nick:</span>
+            <strong id="displayPlayerNick" class="text-[#32c9e8] font-gamer text-sm tracking-wider block">Carlos_Pro99</strong>
+          </div>
+
+          <!-- Referencia Bancaria de Pago Móvil -->
+          <div class="p-3.5 rounded-2xl bg-[#07090e] border border-white/10 space-y-1">
+            <span class="text-[10px] font-gamer font-bold uppercase tracking-wider text-slate-400 block">Referencia Bancaria:</span>
+            <strong id="displayReference" class="text-white font-mono text-sm tracking-wider block">#567890</strong>
+          </div>
+
+          <!-- Método de Pago -->
+          <div class="p-3.5 rounded-2xl bg-[#07090e] border border-white/10 space-y-1">
+            <span class="text-[10px] font-gamer font-bold uppercase tracking-wider text-slate-400 block">Método de Pago:</span>
+            <strong class="text-white text-sm block">Pago Móvil Banesco (0134)</strong>
+          </div>
+
+          <!-- Fecha y Hora -->
+          <div class="p-3.5 rounded-2xl bg-[#07090e] border border-white/10 space-y-1">
+            <span class="text-[10px] font-gamer font-bold uppercase tracking-wider text-slate-400 block">Fecha de Registro:</span>
+            <span id="displayOrderDate" class="text-slate-200 font-medium block">Cargando fecha...</span>
+          </div>
+
+          <!-- Correo Electrónico -->
+          <div class="p-3.5 rounded-2xl bg-[#07090e] border border-white/10 space-y-1">
+            <span class="text-[10px] font-gamer font-bold uppercase tracking-wider text-slate-400 block">Correo del Comprobante:</span>
+            <span id="displayEmail" class="text-slate-200 font-mono truncate block">carlos.pro@gmail.com</span>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- PIE DE LA TARJETA CON BOTÓN DE SOPORTE POR WHATSAPP -->
+      <div class="p-5 sm:p-6 border-t border-white/10 bg-[#080d19] flex flex-col sm:flex-row items-center justify-between gap-4">
+        
+        <div class="flex items-center gap-2 text-xs text-slate-400 text-center sm:text-left">
+          <svg class="w-4 h-4 text-[#32c9e8] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span>¿Tienes alguna consulta con esta recarga? Nuestro equipo está activo.</span>
+        </div>
+
+        <a 
+          id="btnWhatsappOrderSupport" 
+          href="#" 
+          target="_blank" 
+          class="btn-shimmer w-full sm:w-auto py-2.5 px-6 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-gamer font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 shrink-0"
+        >
+          <svg class="w-4 h-4 text-black" fill="currentColor" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.23 8.23 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24m4.52 11.5c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.39-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.34-.76-1.84-.2-.49-.4-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.12.17 1.78 2.72 4.31 3.81.6.26 1.07.42 1.44.54.61.19 1.16.17 1.6.1.49-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.18-.47-.3z"/></svg>
+          <span>Soporte por WhatsApp</span>
+        </a>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- PIE DE PÁGINA (FOOTER) CON REDES SOCIALES -->
+  <footer class="mt-12 border-t border-white/10 bg-[#05070b]">
+    <div class="max-w-4xl mx-auto px-4 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 text-center sm:text-left">
+      <div class="space-y-1">
+        <p>© 2026 <strong class="text-slate-300">La Feria del Gamer</strong>. Todos los derechos reservados.</p>
+        <p class="text-[11px]">Sistema automático de recargas y entregas digitales.</p>
+      </div>
+
+      <!-- REDES SOCIALES -->
+      <div class="flex items-center gap-3">
+        <a href="https://instagram.com/laferiadelgamer" target="_blank" class="w-8 h-8 rounded-xl bg-[#0c1220] border border-white/10 hover:border-[#32c9e8] text-slate-400 hover:text-[#32c9e8] flex items-center justify-center transition" title="Instagram Oficial">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </a>
+        <a href="https://wa.me/584145649167" target="_blank" class="w-8 h-8 rounded-xl bg-[#0c1220] border border-white/10 hover:border-[#32c9e8] text-slate-400 hover:text-[#32c9e8] flex items-center justify-center transition" title="WhatsApp Oficial">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function formatMoneyVES(number) {
+      if (isNaN(number)) return '0,00 Bs.';
+      const parts = Number(number).toFixed(2).split('.');
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      return `${parts.join(',')} Bs.`;
+    }
+
+    const mockOrderData = {
+      code: '#LFG-849201',
+      date: new Date().toLocaleDateString('es-VE', { year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' }),
+      status: 'completado',
+      product: 'Free Fire',
+      package: '100+10 Diamantes',
+      targetId: '2849104821',
+      targetNick: 'Carlos_Pro99',
+      reference: '567890',
+      email: 'carlos.pro@gmail.com',
+      totalVES: 82.42
+    };
+
+    function renderOrderDetails(order) {
+      document.getElementById('displayOrderCode').textContent = order.code;
+      document.getElementById('displayOrderDate').textContent = order.date;
+      document.getElementById('displayProductName').textContent = order.product;
+      document.getElementById('displayPackageName').textContent = order.package;
+      document.getElementById('displayPlayerId').textContent = order.targetId;
+      document.getElementById('displayPlayerNick').textContent = order.targetNick;
+      document.getElementById('displayReference').textContent = `#${order.reference}`;
+      document.getElementById('displayEmail').textContent = order.email;
+      document.getElementById('displayTotalPaid').textContent = formatMoneyVES(order.totalVES);
+
+      applyOrderStatus(order.status);
+
+      const waLink = document.getElementById('btnWhatsappOrderSupport');
+      if (waLink) {
+        const msg = encodeURIComponent(`Hola La Feria del Gamer! 🎮 Consulto por el estado de mi orden ${order.code} (${order.product} - ${order.package}) para el ID: ${order.targetId}`);
+        waLink.href = `https://wa.me/584145649167?text=${msg}`;
+      }
+    }
+
+    function applyOrderStatus(status) {
+      const banner = document.getElementById('statusBannerBox');
+      const iconBox = document.getElementById('statusIconBox');
+      const title = document.getElementById('statusTitleText');
+      const desc = document.getElementById('statusDescriptionText');
+
+      if (status === 'completado') {
+        banner.className = 'p-6 border-b border-white/10 bg-gradient-to-r from-emerald-950/40 via-[#0c1220] to-[#07090e] flex flex-col sm:flex-row sm:items-center justify-between gap-4';
+        iconBox.className = 'w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 shrink-0';
+        iconBox.innerHTML = '<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>';
+        title.textContent = '¡RECARGA COMPLETADA!';
+        title.className = 'font-gamer font-bold text-xl sm:text-2xl text-emerald-400 uppercase tracking-wider';
+        desc.textContent = 'Tu pago fue conciliado y los diamantes han sido acreditados a tu ID exitosamente.';
+      } else if (status === 'procesando') {
+        banner.className = 'p-6 border-b border-white/10 bg-gradient-to-r from-cyan-950/40 via-[#0c1220] to-[#07090e] flex flex-col sm:flex-row sm:items-center justify-between gap-4';
+        iconBox.className = 'w-12 h-12 rounded-2xl bg-[#32c9e8]/20 border border-[#32c9e8]/40 flex items-center justify-center text-[#32c9e8] shrink-0';
+        iconBox.innerHTML = '<span class="w-6 h-6 border-2 border-[#32c9e8] border-t-transparent rounded-full animate-spin"></span>';
+        title.textContent = 'PROCESANDO EN SERVIDORES';
+        title.className = 'font-gamer font-bold text-xl sm:text-2xl text-[#32c9e8] uppercase tracking-wider';
+        desc.textContent = 'Pago recibido. Estamos acreditando tus diamantes directamente en el servidor.';
+      } else {
+        banner.className = 'p-6 border-b border-white/10 bg-gradient-to-r from-amber-950/40 via-[#0c1220] to-[#07090e] flex flex-col sm:flex-row sm:items-center justify-between gap-4';
+        iconBox.className = 'w-12 h-12 rounded-2xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 shrink-0';
+        iconBox.innerHTML = '<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>';
+        title.textContent = 'EN REVISIÓN MANUAL';
+        title.className = 'font-gamer font-bold text-xl sm:text-2xl text-amber-400 uppercase tracking-wider';
+        desc.textContent = 'Tu orden está siendo verificada por un operador. Estará lista en pocos minutos.';
+      }
+    }
+
+    function copyOrderCode() {
+      const code = document.getElementById('displayOrderCode').textContent;
+      navigator.clipboard.writeText(code).then(() => {
+        alert('Código de orden copiado: ' + code);
+      });
+    }
+
+    function initGuestOrderView() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const orderIdParam = urlParams.get('id') || urlParams.get('orden');
+
+      if (orderIdParam) {
+        mockOrderData.code = orderIdParam.startsWith('#') ? orderIdParam : `#${orderIdParam}`;
+      }
+
+      renderOrderDetails(mockOrderData);
+    }
+
+    document.addEventListener('DOMContentLoaded', initGuestOrderView);
+  </script>
+</body>
+</html>

@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="es" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Términos y Condiciones de Uso | La Feria del Gamer</title>
+
+    <!-- Favicon en la pestaña del navegador -->
+  <link rel="icon" href="images/logo.webp" type="image/webp">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & Rajdhani -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Rajdhani:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Configuración de Tailwind CSS con Marca Oficial -->
+  <script>
+    window.tailwind = window.tailwind || {};
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              cyan: '#32c9e8',
+              cyanDark: '#1aa3be',
+              dark: '#07090e',
+              card: '#0c1220',
+              cardHover: '#11182c',
+              border: 'rgba(255, 255, 255, 0.08)'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            gamer: ['Rajdhani', 'sans-serif'],
+          },
+          boxShadow: {
+            'glow-cyan': '0 0 25px -4px rgba(50, 201, 232, 0.55)',
+            'glow-cyan-sm': '0 0 12px -2px rgba(50, 201, 232, 0.45)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      background-color: #07090e;
+      color: #f1f5f9;
+    }
+
+    /* Fondo ambiental suave adaptado a la identidad cian de LFG */
+    .lfg-ambient-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-color: #07090e;
+      background-image:
+        radial-gradient(ellipse 75% 42% at 50% 18%, rgba(50, 201, 232, 0.14), transparent 72%),
+        radial-gradient(ellipse 55% 32% at 50% 42%, rgba(26, 163, 190, 0.08), transparent 75%),
+        radial-gradient(circle at 18% 12%, rgba(50, 201, 232, 0.06), transparent 45%),
+        radial-gradient(circle at 82% 14%, rgba(250, 204, 21, 0.04), transparent 45%);
+    }
+
+    .section-tag-bar {
+      display: inline-block;
+      width: 4px;
+      height: 1.25em;
+      background-color: #32c9e8;
+      border-radius: 9999px;
+      margin-right: 0.65rem;
+      vertical-align: middle;
+      box-shadow: 0 0 12px #32c9e8;
+    }
+
+    .term-card {
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .term-card:hover {
+      border-color: rgba(50, 201, 232, 0.4);
+      box-shadow: 0 8px 25px -8px rgba(50, 201, 232, 0.15);
+    }
+
+    /* ============================================================ */
+    /* GUIRNALDA NAVIDEÑA CON PINOS EN ESQUINAS Y CABLE EN ZIG-ZAG  */
+    /* ============================================================ */
+    .lfg-xmas-banner-bar {
+      position: relative;
+      width: 100%;
+      height: 34px;
+      pointer-events: none;
+      z-index: 35;
+      overflow: visible;
+      margin-top: -1px;
+    }
+    .lfg-pine-corner {
+      position: absolute;
+      top: -6px;
+      width: 82px;
+      height: 76px;
+      z-index: 38;
+      pointer-events: none;
+    }
+    @media (min-width: 640px) {
+      .lfg-pine-corner {
+        width: 135px;
+        height: 115px;
+        top: -8px;
+      }
+    }
+    .lfg-pine-left { left: -4px; }
+    .lfg-pine-right { right: -4px; transform: scaleX(-1); }
+
+    .lfg-zigzag-track {
+      position: relative;
+      width: 100%;
+      height: 32px;
+      overflow: hidden;
+    }
+    .lfg-zigzag-bulbs {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      width: 100%;
+      padding: 0 6px;
+      position: relative;
+      z-index: 2;
+    }
+    .lfg-bulb-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex-shrink: 0;
+      animation: lfgTwinkle 1.9s ease-in-out infinite;
+    }
+    .lfg-bulb-node:nth-child(odd) {
+      margin-top: 2px;
+      animation-delay: -0.95s;
+    }
+    .lfg-bulb-node:nth-child(even) {
+      margin-top: 12px;
+    }
+    .lfg-bulb-socket {
+      width: 5px;
+      height: 3px;
+      background: #334155;
+      border-radius: 1px;
+    }
+    .lfg-bulb-body {
+      width: 7px;
+      height: 11px;
+      border-radius: 3px 3px 50% 50%;
+    }
+    @media (min-width: 640px) {
+      .lfg-bulb-body {
+        width: 8px;
+        height: 13px;
+      }
+    }
+    @keyframes lfgTwinkle {
+      0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 0.45;
+        transform: scale(0.92);
+      }
+    }
+
+    /* EFECTO DE NIEVE DIGITAL NEÓN (NAVIDAD LFG) */
+    .lfg-snowflake {
+      position: fixed;
+      top: -10px;
+      background: rgba(50, 201, 232, 0.8);
+      box-shadow: 0 0 10px rgba(50, 201, 232, 0.9), 0 0 5px #fff;
+      border-radius: 50%;
+      pointer-events: none;
+      animation: lfgFall linear infinite;
+      z-index: 35;
+    }
+    @keyframes lfgFall {
+      0% {
+        transform: translateY(-10px) translateX(0);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(105vh) translateX(30px);
+        opacity: 0.1;
+      }
+    }
+  </style>
+</head>
+
+<body class="selection:bg-[#32c9e8] selection:text-black min-h-screen flex flex-col justify-between relative">
+
+  <!-- FONDO AMBIENTAL SUAVE -->
+  <div class="lfg-ambient-bg" aria-hidden="true"></div>
+
+  <!-- BARRA DE NAVEGACIÓN -->
+  <header class="sticky top-0 z-40 backdrop-blur-xl bg-[#07090e]/95 border-b border-white/10 transition-all">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
+      
+      <!-- LOGOTIPO OFICIAL DE LA FERIA DEL GAMER (ADAPTABLE) -->
+      <a href="LAFERIADELGAMER-PAGINA.html" class="flex items-center gap-2 sm:gap-3 group shrink min-w-0 focus:outline-none cursor-pointer">
+        <!-- Imagen de tu Logo -->
+        <div class="w-8 h-8 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center transition-transform duration-300 group-hover:scale-105 shrink-0 overflow-hidden">
+          <img src="images/logo.webp" alt="Logo La Feria del Gamer" class="w-full h-full object-contain">
+        </div>
+        <!-- Texto Oficial -->
+        <div class="flex flex-col min-w-0">
+          <span class="font-gamer font-bold text-xs sm:text-lg lg:text-xl tracking-wider text-white uppercase group-hover:text-[#32c9e8] transition-colors truncate">
+            LA FERIA <span class="text-[#32c9e8]">DEL GAMER</span>
+          </span>
+          <span class="text-[9px] tracking-widest text-slate-400 font-medium -mt-1 hidden sm:block truncate">
+            MARCO LEGAL Y CONDICIONES
+          </span>
+        </div>
+      </a>
+
+      <!-- BOTONES DE ACCIÓN: VOLVER A LA TIENDA Y SOPORTE -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <a href="LAFERIADELGAMER-PAGINA.html" class="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl bg-[#0d1322] border border-white/10 hover:border-[#32c9e8] text-[11px] sm:text-xs font-gamer font-bold tracking-wider text-slate-200 hover:text-[#32c9e8] uppercase transition shadow cursor-pointer">
+          <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+          <span class="hidden sm:inline">Volver a la Tienda</span>
+          <span class="sm:hidden">Volver</span>
+        </a>
+        <a href="https://wa.me/584145649167?text=Hola%20La%20Feria%20del%20Gamer,%20tengo%20una%20consulta%20sobre%20los%20t%C3%A9rminos%20y%20condiciones" target="_blank" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-gamer font-bold text-xs uppercase tracking-wider transition shadow cursor-pointer">
+          <span class="w-2 h-2 rounded-full bg-black animate-pulse"></span>
+          <span>Soporte Directo</span>
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- GUIRNALDA NAVIDEÑA CON PINOS EN ESQUINAS Y LUCES EN ZIG-ZAG -->
+  <div id="lfgHolidayLights" class="lfg-xmas-banner-bar" aria-hidden="true">
+    <svg class="lfg-pine-corner lfg-pine-left" viewBox="0 0 140 120" fill="none">
+      <path d="M0,4 Q55,16 115,32" stroke="#14532d" stroke-width="4" stroke-linecap="round"/>
+      <path d="M0,18 Q40,42 75,85" stroke="#14532d" stroke-width="3.5" stroke-linecap="round"/>
+      <g stroke="#166534" stroke-width="2" stroke-linecap="round">
+        <path d="M12,6 L22,0 M18,8 L30,2 M28,10 L42,4 M38,13 L54,6 M50,16 L66,10 M62,19 L78,13 M75,22 L92,16 M88,26 L104,20"/>
+        <path d="M12,8 L18,18 M22,10 L28,22 M34,13 L40,26 M46,16 L52,29 M58,19 L64,32 M70,22 L76,35 M82,25 L88,38"/>
+        <path d="M8,24 L2,36 M16,32 L8,46 M26,42 L16,58 M36,52 L24,68 M46,62 L34,78 M56,72 L44,88"/>
+        <path d="M14,24 L26,28 M24,34 L36,38 M34,44 L46,48 M44,54 L56,58 M54,64 L66,68"/>
+      </g>
+      <g stroke="#22c55e" stroke-width="1.3" stroke-linecap="round" opacity="0.7">
+        <path d="M24,11 L35,6 M44,15 L57,10 M68,21 L82,16 M20,35 L12,48 M40,56 L30,70"/>
+      </g>
+      <line x1="48" y1="16" x2="48" y2="28" stroke="#94a3b8" stroke-width="1"/>
+      <circle cx="48" cy="34" r="6" fill="#eab308"/>
+      <circle cx="46" cy="32" r="2" fill="#fef08a"/>
+      
+      <line x1="28" y1="45" x2="28" y2="62" stroke="#94a3b8" stroke-width="1"/>
+      <circle cx="28" cy="69" r="7" fill="#ef4444"/>
+      <circle cx="26" cy="67" r="2.2" fill="#fca5a5"/>
+    </svg>
+
+    <svg class="lfg-pine-corner lfg-pine-right" viewBox="0 0 140 120" fill="none">
+      <path d="M0,4 Q55,16 115,32" stroke="#14532d" stroke-width="4" stroke-linecap="round"/>
+      <path d="M0,18 Q40,42 75,85" stroke="#14532d" stroke-width="3.5" stroke-linecap="round"/>
+      <g stroke="#166534" stroke-width="2" stroke-linecap="round">
+        <path d="M12,6 L22,0 M18,8 L30,2 M28,10 L42,4 M38,13 L54,6 M50,16 L66,10 M62,19 L78,13 M75,22 L92,16 M88,26 L104,20"/>
+        <path d="M12,8 L18,18 M22,10 L28,22 M34,13 L40,26 M46,16 L52,29 M58,19 L64,32 M70,22 L76,35 M82,25 L88,38"/>
+        <path d="M8,24 L2,36 M16,32 L8,46 M26,42 L16,58 M36,52 L24,68 M46,62 L34,78 M56,72 L44,88"/>
+        <path d="M14,24 L26,28 M24,34 L36,38 M34,44 L46,48 M44,54 L56,58 M54,64 L66,68"/>
+      </g>
+      <g stroke="#22c55e" stroke-width="1.3" stroke-linecap="round" opacity="0.7">
+        <path d="M24,11 L35,6 M44,15 L57,10 M68,21 L82,16 M20,35 L12,48 M40,56 L30,70"/>
+      </g>
+      <line x1="48" y1="16" x2="48" y2="28" stroke="#94a3b8" stroke-width="1"/>
+      <circle cx="48" cy="34" r="6" fill="#eab308"/>
+      <circle cx="46" cy="32" r="2" fill="#fef08a"/>
+      
+      <line x1="28" y1="45" x2="28" y2="62" stroke="#94a3b8" stroke-width="1"/>
+      <circle cx="28" cy="69" r="7" fill="#ef4444"/>
+      <circle cx="26" cy="67" r="2.2" fill="#fca5a5"/>
+    </svg>
+
+    <div class="lfg-zigzag-track">
+      <svg id="lfgZigzagSvg" class="absolute inset-0 w-full h-full pointer-events-none" preserveAspectRatio="none">
+        <polyline id="lfgZigzagWire" fill="none" stroke="rgba(148, 163, 184, 0.28)" stroke-width="1.3"/>
+      </svg>
+      <div id="lfgZigzagBulbs" class="lfg-zigzag-bulbs"></div>
+    </div>
+  </div>
+
+  <main class="max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-10 space-y-10 relative z-10">
+
+    <!-- CABECERA HERO -->
+    <div class="bg-gradient-to-b from-[#0c1220] to-[#07090e] border border-white/10 rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden">
+      <div class="absolute -right-16 -top-16 w-64 h-64 bg-[#32c9e8]/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="relative z-10 space-y-4">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#32c9e8]/15 border border-[#32c9e8]/30 text-[#32c9e8] text-[11px] font-gamer font-bold tracking-wider uppercase">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#32c9e8]"></span>
+          Documento Oficial Vigente
+        </span>
+
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-gamer font-bold tracking-wider text-white uppercase">
+          Términos y Condiciones <span class="text-[#32c9e8]">de Uso</span>
+        </h1>
+
+        <p class="text-sm sm:text-base text-slate-300 max-w-3xl leading-relaxed">
+          Bienvenido a <strong>La Feria del Gamer</strong>. A continuación se establecen las pautas, derechos y responsabilidades que rigen el uso de nuestra plataforma digital, recargas y servicios de entretenimiento.
+        </p>
+
+        <div class="pt-2 flex flex-wrap items-center gap-4 text-xs text-slate-400">
+          <span class="flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-[#32c9e8]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            Última actualización: Septiembre 2026
+          </span>
+          <span class="text-slate-600">•</span>
+          <span class="text-slate-300">Aplica a todas las transacciones monetarias y digitales</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- NAVEGACIÓN RÁPIDA ENTRE CLÁUSULAS -->
+    <div class="bg-[#0c1220]/70 border border-white/10 rounded-2xl p-4">
+      <span class="block text-xs font-gamer font-bold uppercase tracking-wider text-slate-400 mb-3">Índice Rápido de Secciones:</span>
+      <div class="flex flex-wrap gap-2 text-xs font-gamer font-bold tracking-wider">
+        <a href="#termino-1" class="px-3 py-1.5 rounded-lg bg-[#07090e] border border-white/10 hover:border-[#32c9e8] text-slate-300 hover:text-[#32c9e8] transition">1. Aceptación</a>
+        <a href="#termino-2" class="px-3 py-1.5 rounded-lg bg-[#07090e] border border-white/10 hover:border-[#32c9e8] text-slate-300 hover:text-[#32c9e8] transition">2. Naturaleza</a>
+        <a href="#termino-3" class="px-3 py-1.5 rounded-lg bg-[#07090e] border border-white/10 hover:border-[#32c9e8] text-slate-300 hover:text-[#32c9e8] transition">3. Pagos</a>
+        <a href="#termino-4" class="px-3 py-1.5 rounded-lg bg-[#07090e] border border-white/10 hover:border-[#32c9e8] text-slate-300 hover:text-[#32c9e8] transition">4. Tiempos</a>
+        <a href="#termino-5" class="px-3 py-1.5 rounded-lg bg-[#07090e] border border-white/10 hover:border-[#32c9e8] text-slate-300 hover:text-[#32c9e8] transition">5. Datos ID</a>
+        <a href="#termino-6" class="px-3 py-1.5 rounded-lg bg-[#07090e] border border-white/10 hover:border-[#32c9e8] text-slate-300 hover:text-[#32c9e8] transition">6. Reembolsos</a>
+        <a href="#termino-7" class="px-3 py-1.5 rounded-lg bg-[#07090e] border border-white/10 hover:border-[#32c9e8] text-slate-300 hover:text-[#32c9e8] transition">7. Disponibilidad</a>
+        <a href="#termino-8" class="px-3 py-1.5 rounded-lg bg-[#07090e] border border-white/10 hover:border-[#32c9e8] text-slate-300 hover:text-[#32c9e8] transition">8. Edad</a>
+        <a href="#termino-9" class="px-3 py-1.5 rounded-lg bg-[#07090e] border border-white/10 hover:border-[#32c9e8] text-slate-300 hover:text-[#32c9e8] transition">9. Modificaciones</a>
+        <a href="#termino-10" class="px-3 py-1.5 rounded-lg bg-[#07090e] border border-white/10 hover:border-[#32c9e8] text-slate-300 hover:text-[#32c9e8] transition">10. Soporte</a>
+      </div>
+    </div>
+
+    <!-- LISTADO DE CLÁUSULAS OFICIALES -->
+    <div class="space-y-6">
+
+      <!-- CLÁUSULA 1 -->
+      <article id="termino-1" class="term-card scroll-mt-28 bg-[#0c1220] border border-white/10 rounded-2xl p-6 sm:p-7 space-y-3">
+        <div class="flex items-center gap-3">
+          <span class="w-8 h-8 rounded-xl bg-[#32c9e8]/15 border border-[#32c9e8]/30 text-[#32c9e8] font-gamer font-bold flex items-center justify-center text-sm shrink-0">
+            01
+          </span>
+          <h2 class="font-gamer font-bold text-xl sm:text-2xl text-white uppercase tracking-wider">
+            Aceptación de los Términos
+          </h2>
+        </div>
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed pl-0 sm:pl-11">
+          Al acceder, registrarse o realizar cualquier transacción en <strong>La Feria del Gamer</strong>, el usuario acepta de manera expresa y sin reservas los presentes Términos y Condiciones. Si el usuario no está de acuerdo con alguna de estas disposiciones, deberá abstenerse de utilizar la plataforma y sus servicios.
+        </p>
+      </article>
+
+      <!-- CLÁUSULA 2 -->
+      <article id="termino-2" class="term-card scroll-mt-28 bg-[#0c1220] border border-white/10 rounded-2xl p-6 sm:p-7 space-y-3">
+        <div class="flex items-center gap-3">
+          <span class="w-8 h-8 rounded-xl bg-[#32c9e8]/15 border border-[#32c9e8]/30 text-[#32c9e8] font-gamer font-bold flex items-center justify-center text-sm shrink-0">
+            02
+          </span>
+          <h2 class="font-gamer font-bold text-xl sm:text-2xl text-white uppercase tracking-wider">
+            Naturaleza del Servicio
+          </h2>
+        </div>
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed pl-0 sm:pl-11">
+          <strong>La Feria del Gamer</strong> opera como una plataforma digital intermediaria dedicada a la comercialización y recarga de saldos, monedas virtuales y diamantes para diversos videojuegos en línea, así como servicios de entretenimiento digital. Las operaciones están sujetas a la disponibilidad de los proveedores y pasarelas de pago autorizadas.
+        </p>
+      </article>
+
+      <!-- CLÁUSULA 3 -->
+      <article id="termino-3" class="term-card scroll-mt-28 bg-[#0c1220] border border-white/10 rounded-2xl p-6 sm:p-7 space-y-3">
+        <div class="flex items-center gap-3">
+          <span class="w-8 h-8 rounded-xl bg-[#32c9e8]/15 border border-[#32c9e8]/30 text-[#32c9e8] font-gamer font-bold flex items-center justify-center text-sm shrink-0">
+            03
+          </span>
+          <h2 class="font-gamer font-bold text-xl sm:text-2xl text-white uppercase tracking-wider">
+            Proceso y Validación de Pagos
+          </h2>
+        </div>
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed pl-0 sm:pl-11">
+          Todas las transacciones monetarias deben ser reportadas correctamente por el usuario a través de los canales establecidos en la plataforma, indicando los datos exactos de la referencia bancaria. <strong>La Feria del Gamer</strong> no se hace responsable por retrasos derivados de errores de digitación del cliente al ingresar los números de referencia o por intermitencias técnicas de las entidades bancarias receptoras.
+        </p>
+      </article>
+
+      <!-- CLÁUSULA 4 -->
+      <article id="termino-4" class="term-card scroll-mt-28 bg-[#0c1220] border border-white/10 rounded-2xl p-6 sm:p-7 space-y-3">
+        <div class="flex items-center gap-3">
+          <span class="w-8 h-8 rounded-xl bg-[#32c9e8]/15 border border-[#32c9e8]/30 text-[#32c9e8] font-gamer font-bold flex items-center justify-center text-sm shrink-0">
+            04
+          </span>
+          <h2 class="font-gamer font-bold text-xl sm:text-2xl text-white uppercase tracking-wider">
+            Tiempos de Entrega y Procesamiento
+          </h2>
+        </div>
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed pl-0 sm:pl-11">
+          Las recargas y acreditaciones se procesan de forma automatizada o manual según el flujo operativo vigente. Los tiempos estimados de acreditación se detallan en cada producto, quedando entendido que situaciones de fuerza mayor (mantenimientos imprevistos de los servidores de los juegos o caídas de la banca nacional) pueden alterar dichos plazos.
+        </p>
+      </article>
+
+      <!-- CLÁUSULA 5 -->
+      <article id="termino-5" class="term-card scroll-mt-28 bg-[#0c1220] border border-white/10 rounded-2xl p-6 sm:p-7 space-y-3">
+        <div class="flex items-center gap-3">
+          <span class="w-8 h-8 rounded-xl bg-[#32c9e8]/15 border border-[#32c9e8]/30 text-[#32c9e8] font-gamer font-bold flex items-center justify-center text-sm shrink-0">
+            05
+          </span>
+          <h2 class="font-gamer font-bold text-xl sm:text-2xl text-white uppercase tracking-wider">
+            Responsabilidad sobre los Datos del Destinatario
+          </h2>
+        </div>
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed pl-0 sm:pl-11">
+          El usuario es el único responsable de suministrar de manera correcta su ID de jugador, servidor o datos de cuenta correspondientes al juego o servicio que desea recargar. <strong>La Feria del Gamer</strong> no realiza reembolsos ni compensaciones por recargas aplicadas de forma exitosa a cuentas erróneas debido a información incorrecta proporcionada por el cliente.
+        </p>
+      </article>
+
+      <!-- CLÁUSULA 6 -->
+      <article id="termino-6" class="term-card scroll-mt-28 bg-[#0c1220] border border-white/10 rounded-2xl p-6 sm:p-7 space-y-3">
+        <div class="flex items-center gap-3">
+          <span class="w-8 h-8 rounded-xl bg-[#32c9e8]/15 border border-[#32c9e8]/30 text-[#32c9e8] font-gamer font-bold flex items-center justify-center text-sm shrink-0">
+            06
+          </span>
+          <h2 class="font-gamer font-bold text-xl sm:text-2xl text-white uppercase tracking-wider">
+            Política de Reembolsos y Cancelaciones
+          </h2>
+        </div>
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed pl-0 sm:pl-11">
+          Debido a la naturaleza digital e inmediata de los productos comercializados (activos virtuales y recargas), no se admiten devoluciones ni reembolsos una vez que el saldo o los diamantes hayan sido acreditados en la cuenta de destino del usuario, salvo en casos excepcionales debidamente verificados donde la recarga no haya podido ejecutarse.
+        </p>
+      </article>
+
+      <!-- CLÁUSULA 7 -->
+      <article id="termino-7" class="term-card scroll-mt-28 bg-[#0c1220] border border-white/10 rounded-2xl p-6 sm:p-7 space-y-3">
+        <div class="flex items-center gap-3">
+          <span class="w-8 h-8 rounded-xl bg-[#32c9e8]/15 border border-[#32c9e8]/30 text-[#32c9e8] font-gamer font-bold flex items-center justify-center text-sm shrink-0">
+            07
+          </span>
+          <h2 class="font-gamer font-bold text-xl sm:text-2xl text-white uppercase tracking-wider">
+            Disponibilidad del Servicio y Mantenimiento
+          </h2>
+        </div>
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed pl-0 sm:pl-11">
+          La plataforma se reserva el derecho de suspender temporalmente el acceso al sitio web, sin previo aviso, por motivos de mantenimiento técnico, actualizaciones del sistema, mejoras de seguridad o fallas imprevistas en la infraestructura de servidores.
+        </p>
+      </article>
+
+      <!-- CLÁUSULA 8 -->
+      <article id="termino-8" class="term-card scroll-mt-28 bg-[#0c1220] border border-white/10 rounded-2xl p-6 sm:p-7 space-y-3">
+        <div class="flex items-center gap-3">
+          <span class="w-8 h-8 rounded-xl bg-[#32c9e8]/15 border border-[#32c9e8]/30 text-[#32c9e8] font-gamer font-bold flex items-center justify-center text-sm shrink-0">
+            08
+          </span>
+          <h2 class="font-gamer font-bold text-xl sm:text-2xl text-white uppercase tracking-wider">
+            Restricción de Edad y Menores de Edad
+          </h2>
+        </div>
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed pl-0 sm:pl-11">
+          El uso de la plataforma y la realización de transacciones financieras están destinados exclusivamente a personas mayores de edad (18 años en adelante) con capacidad legal para contratar. Los menores de edad solo podrán hacer uso de los servicios de <strong>La Feria del Gamer</strong> bajo la supervisión, autorización expresa y responsabilidad directa de sus padres o tutores legales. La plataforma no asume responsabilidad por compras realizadas por menores sin el consentimiento de sus representantes.
+        </p>
+      </article>
+
+      <!-- CLÁUSULA 9 -->
+      <article id="termino-9" class="term-card scroll-mt-28 bg-[#0c1220] border border-white/10 rounded-2xl p-6 sm:p-7 space-y-3">
+        <div class="flex items-center gap-3">
+          <span class="w-8 h-8 rounded-xl bg-[#32c9e8]/15 border border-[#32c9e8]/30 text-[#32c9e8] font-gamer font-bold flex items-center justify-center text-sm shrink-0">
+            09
+          </span>
+          <h2 class="font-gamer font-bold text-xl sm:text-2xl text-white uppercase tracking-wider">
+            Modificaciones de los Términos
+          </h2>
+        </div>
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed pl-0 sm:pl-11">
+          <strong>La Feria del Gamer</strong> se reserva el derecho absoluto de modificar, actualizar o cambiar estos Términos y Condiciones en cualquier momento. Las modificaciones entrarán en vigor inmediatamente después de su publicación en el sitio web oficial, siendo responsabilidad del usuario revisarlas periódicamente.
+        </p>
+      </article>
+
+      <!-- CLÁUSULA 10 -->
+      <article id="termino-10" class="term-card scroll-mt-28 bg-[#0c1220] border border-white/10 rounded-2xl p-6 sm:p-7 space-y-3">
+        <div class="flex items-center gap-3">
+          <span class="w-8 h-8 rounded-xl bg-[#32c9e8]/15 border border-[#32c9e8]/30 text-[#32c9e8] font-gamer font-bold flex items-center justify-center text-sm shrink-0">
+            10
+          </span>
+          <h2 class="font-gamer font-bold text-xl sm:text-2xl text-white uppercase tracking-wider">
+            Atención de Reclamos y Soporte
+          </h2>
+        </div>
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed pl-0 sm:pl-11">
+          Cualquier inconveniente con una recarga, duda o reclamo debe ser canalizado exclusivamente a través de los medios oficiales de soporte de <strong>La Feria del Gamer</strong> (como nuestro canal o atención directa). Nos comprometemos a revisar cada caso particular de la mano con el cliente para ofrecer una solución transparente y oportuna.
+        </p>
+      </article>
+
+    </div>
+
+    <!-- CAJA DE CONTACTO Y ACCIÓN -->
+    <div class="bg-gradient-to-r from-[#0c1220] via-[#0e172a] to-[#0c1220] border border-[#32c9e8]/30 rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-glow-cyan-sm">
+      <div class="space-y-1.5 text-center md:text-left">
+        <h3 class="font-gamer font-bold text-xl text-white uppercase tracking-wider">
+          ¿Tienes alguna duda sobre estos términos?
+        </h3>
+        <p class="text-xs text-slate-400">
+          Estamos activos para brindarte asistencia personalizada en todo momento.
+        </p>
+      </div>
+
+      <div class="flex items-center gap-3 shrink-0">
+        <a href="https://wa.me/584145649167?text=Hola,%20tengo%20una%20pregunta%20sobre%20los%20t%C3%A9rminos%20de%20compra" target="_blank" class="px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-gamer font-bold text-xs uppercase tracking-wider flex items-center gap-2 shadow-lg transition">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
+          <span>Chat de Soporte</span>
+        </a>
+        <a href="LAFERIADELGAMER-PAGINA.html" class="px-5 py-3 rounded-xl bg-[#32c9e8] hover:bg-[#1aa3be] text-black font-gamer font-bold text-xs uppercase tracking-wider transition shadow-glow-cyan-sm">
+          <span>Ir a la Tienda</span>
+        </a>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- PIE DE PÁGINA (FOOTER) -->
+  <footer class="mt-20 border-t border-white/10 bg-[#05070b] relative z-10">
+    <div class="h-[1px] w-full bg-gradient-to-r from-transparent via-[#32c9e8]/50 to-transparent"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 text-center sm:text-left">
+      <div class="flex items-center gap-3">
+        <span class="font-gamer font-bold text-sm tracking-wider text-white uppercase">
+          LA FERIA <span class="text-[#32c9e8]">DEL GAMER</span>
+        </span>
+        <span class="text-slate-600">•</span>
+        <span>© 2026 Todos los derechos reservados.</span>
+      </div>
+
+      <div class="flex items-center gap-4 text-xs font-gamer font-bold uppercase tracking-wider text-slate-400">
+        <a href="LAFERIADELGAMER-PAGINA.html#juegos" class="hover:text-[#32c9e8] transition">Juegos</a>
+        <a href="LAFERIADELGAMER-PAGINA.html#streaming" class="hover:text-[#32c9e8] transition">Streaming</a>
+        <a href="LAFERIADELGAMER-PAGINA.html#giftcards" class="hover:text-[#32c9e8] transition">Gift Cards</a>
+        <a href="LAFERIADELGAMER-PAGINA.html" class="text-[#32c9e8] hover:underline">Tienda Principal</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function renderZigzagLights() {
+      const container = document.getElementById('lfgZigzagBulbs');
+      const wire = document.getElementById('lfgZigzagWire');
+      if (!container || !wire) return;
+
+      const width = window.innerWidth;
+      const step = width < 640 ? 32 : 44;
+      const count = Math.max(8, Math.floor(width / step));
+
+      const palette = [
+        { bg: '#ef4444', glow: '0 0 8px #ef4444, 0 0 14px rgba(239,68,68,0.7)' },
+        { bg: '#facc15', glow: '0 0 8px #facc15, 0 0 14px rgba(250,204,21,0.7)' },
+        { bg: '#22c55e', glow: '0 0 8px #22c55e, 0 0 14px rgba(34,197,94,0.7)' },
+        { bg: '#e0f2fe', glow: '0 0 8px #38bdf8, 0 0 14px rgba(56,189,248,0.85)' }
+      ];
+
+      let bulbsHTML = '';
+      for (let i = 0; i < count; i++) {
+        const c = palette[i % palette.length];
+        bulbsHTML += `
+          <div class="lfg-bulb-node">
+            <span class="lfg-bulb-socket"></span>
+            <span class="lfg-bulb-body" style="background: ${c.bg}; box-shadow: ${c.glow};"></span>
+          </div>
+        `;
+      }
+      container.innerHTML = bulbsHTML;
+
+      requestAnimationFrame(() => {
+        const nodes = container.querySelectorAll('.lfg-bulb-node');
+        const trackRect = container.getBoundingClientRect();
+        if (!nodes.length || trackRect.width === 0) return;
+
+        let points = [`0,2`];
+        nodes.forEach((node, idx) => {
+          const r = node.getBoundingClientRect();
+          const cx = (r.left - trackRect.left) + (r.width / 2);
+          const cy = idx % 2 === 0 ? 3 : 13;
+          points.push(`${cx.toFixed(1)},${cy}`);
+        });
+        points.push(`${trackRect.width.toFixed(1)},2`);
+        wire.setAttribute('points', points.join(' '));
+      });
+    }
+
+    function initLfgSnow() {
+      const totalParticles = 25;
+      for (let i = 0; i < totalParticles; i++) {
+        const flake = document.createElement('div');
+        flake.className = 'lfg-snowflake';
+        flake.style.left = Math.random() * 100 + 'vw';
+        const size = (Math.random() * 3 + 2) + 'px';
+        flake.style.width = size;
+        flake.style.height = size;
+        const duration = (Math.random() * 4 + 3) + 's';
+        flake.style.animationDuration = duration;
+        const delay = (Math.random() * 5) + 's';
+        flake.style.animationDelay = delay;
+        document.body.appendChild(flake);
+      }
+    }
+
+    window.addEventListener('resize', renderZigzagLights);
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initLfgSnow();
+      renderZigzagLights();
+    });
+  </script>
+
+</body>
+</html>
