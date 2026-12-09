@@ -106,6 +106,30 @@
     }
     .btn-shimmer:hover::before { left: 150%; }
 
+    /* Indicador de carrusel con barra de carga progresiva en 5s */
+    .lfg-hero-dot {
+      position: relative;
+      height: 7px;
+      width: 7px;
+      border-radius: 9999px;
+      background-color: rgba(148, 163, 184, 0.38);
+      overflow: hidden;
+      transition: width 0.25s ease, background-color 0.25s ease;
+    }
+    .lfg-hero-dot.is-active {
+      width: 28px;
+      background-color: rgba(50, 201, 232, 0.22);
+      box-shadow: 0 0 10px rgba(50, 201, 232, 0.25);
+    }
+    .lfg-hero-dot-fill {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 0%;
+      background: linear-gradient(90deg, #32c9e8, #67e8f9);
+      box-shadow: 0 0 10px rgba(50, 201, 232, 0.85);
+      border-radius: 9999px;
+    }
+
     /* ============================================================ */
     /* ZONA SUPERIOR FESTIVA A LO LARGO (WHATSAPP + GUIRNALDA)     */
     /* ============================================================ */
@@ -497,11 +521,19 @@
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
         </button>
 
-        <div class="absolute bottom-2 sm:bottom-3 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/10">
-          <button onclick="goToSlide(0)" id="dot-0" class="w-5 h-1.5 rounded-full bg-[#32c9e8] transition-all shadow-glow-cyan-sm cursor-pointer" aria-label="Ir a diapositiva 1"></button>
-          <button onclick="goToSlide(1)" id="dot-1" class="w-1.5 h-1.5 rounded-full bg-white/40 hover:bg-white transition-all cursor-pointer" aria-label="Ir a diapositiva 2"></button>
-          <button onclick="goToSlide(2)" id="dot-2" class="w-1.5 h-1.5 rounded-full bg-white/40 hover:bg-white transition-all cursor-pointer" aria-label="Ir a diapositiva 3"></button>
-          <button onclick="goToSlide(3)" id="dot-3" class="w-1.5 h-1.5 rounded-full bg-white/40 hover:bg-white transition-all cursor-pointer" aria-label="Ir a diapositiva 4"></button>
+        <div class="absolute bottom-2 sm:bottom-3 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/70 backdrop-blur-md border border-white/10">
+          <button onclick="goToSlide(0)" id="dot-0" class="lfg-hero-dot is-active cursor-pointer" aria-label="Ir a diapositiva 1">
+            <span id="dot-fill-0" class="lfg-hero-dot-fill"></span>
+          </button>
+          <button onclick="goToSlide(1)" id="dot-1" class="lfg-hero-dot cursor-pointer" aria-label="Ir a diapositiva 2">
+            <span id="dot-fill-1" class="lfg-hero-dot-fill"></span>
+          </button>
+          <button onclick="goToSlide(2)" id="dot-2" class="lfg-hero-dot cursor-pointer" aria-label="Ir a diapositiva 3">
+            <span id="dot-fill-2" class="lfg-hero-dot-fill"></span>
+          </button>
+          <button onclick="goToSlide(3)" id="dot-3" class="lfg-hero-dot cursor-pointer" aria-label="Ir a diapositiva 4">
+            <span id="dot-fill-3" class="lfg-hero-dot-fill"></span>
+          </button>
         </div>
       </div>
     </section>
@@ -1423,7 +1455,10 @@
     let currentCurrency = 'VES';
     const EXCHANGE_RATE = 78.50;
     let activeCarouselIndex = 0;
+    const HERO_SLIDE_DURATION = 5000;
     let carouselInterval = null;
+    let heroProgressRAF = null;
+    let heroSlideStartTime = 0;
     let touchStartX = 0;
     let touchCurrentX = 0;
     let isSwipingHero = false;
@@ -2923,27 +2958,60 @@
       });
     }
 
+    function updateHeroProgressBar() {
+      if (heroProgressRAF) {
+        cancelAnimationFrame(heroProgressRAF);
+        heroProgressRAF = null;
+      }
+
+      for (let i = 0; i < 4; i++) {
+        const fill = document.getElementById(`dot-fill-${i}`);
+        if (fill) {
+          fill.style.width = i === activeCarouselIndex ? '0%' : '0%';
+        }
+      }
+
+      heroSlideStartTime = performance.now();
+
+      function step(now) {
+        const elapsed = now - heroSlideStartTime;
+        const pct = Math.min(100, (elapsed / HERO_SLIDE_DURATION) * 100);
+        const activeFill = document.getElementById(`dot-fill-${activeCarouselIndex}`);
+        if (activeFill) {
+          activeFill.style.width = `${pct}%`;
+        }
+        if (elapsed < HERO_SLIDE_DURATION) {
+          heroProgressRAF = requestAnimationFrame(step);
+        }
+      }
+
+      heroProgressRAF = requestAnimationFrame(step);
+    }
+
     function startCarouselTimer() {
       if (carouselInterval) clearInterval(carouselInterval);
+      updateHeroProgressBar();
       carouselInterval = setInterval(() => {
-        nextSlide();
-      }, 5000);
+        activeCarouselIndex = (activeCarouselIndex + 1) % 4;
+        showSlide(activeCarouselIndex, 0);
+        updateHeroProgressBar();
+      }, HERO_SLIDE_DURATION);
     }
 
     function prevSlide() {
       activeCarouselIndex = (activeCarouselIndex - 1 + 4) % 4;
-      showSlide(activeCarouselIndex);
+      showSlide(activeCarouselIndex, 0);
       startCarouselTimer();
     }
     
     function nextSlide() {
       activeCarouselIndex = (activeCarouselIndex + 1) % 4;
-      showSlide(activeCarouselIndex);
+      showSlide(activeCarouselIndex, 0);
       startCarouselTimer();
     }
 
     function goToSlide(idx) {
-      showSlide(idx);
+      showSlide(idx, 0);
       startCarouselTimer();
     }
 
@@ -2961,9 +3029,9 @@
         const dot = document.getElementById(`dot-${i}`);
         if (dot) {
           if (i === idx) {
-            dot.className = 'w-5 h-1.5 rounded-full bg-[#32c9e8] transition-all shadow-glow-cyan-sm cursor-pointer';
+            dot.classList.add('is-active');
           } else {
-            dot.className = 'w-1.5 h-1.5 rounded-full bg-white/40 hover:bg-white transition-all cursor-pointer';
+            dot.classList.remove('is-active');
           }
         }
       }
@@ -2982,6 +3050,7 @@
         isSwipingHero = true;
         track.classList.remove('duration-500');
         if (carouselInterval) clearInterval(carouselInterval);
+        if (heroProgressRAF) cancelAnimationFrame(heroProgressRAF);
       }, { passive: true });
 
       viewport.addEventListener('touchmove', (e) => {
