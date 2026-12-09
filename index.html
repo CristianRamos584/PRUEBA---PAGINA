@@ -1137,13 +1137,29 @@
       </button>
     </div>
 
-    <!-- Total a pagar y botón de confirmación -->
+    <!-- Total a pagar, pasos rápidos y botón de confirmación -->
     <div class="rounded-3xl bg-[#0c1220] border border-[#32c9e8]/35 p-4 sm:p-5 space-y-4 shadow-xl">
       <div class="flex items-center justify-between gap-3">
         <span class="font-gamer font-bold text-sm sm:text-base text-slate-300 uppercase tracking-wider">TOTAL A PAGAR</span>
         <div class="text-2xl sm:text-3xl font-gamer font-bold text-white tracking-wider flex items-baseline gap-1.5">
           <span class="text-[#32c9e8] text-base sm:text-lg" id="orderCurrencySymbol">Bs.</span>
           <span id="orderAmountValueDisplay" class="text-[#32c9e8]">82,42</span>
+        </div>
+      </div>
+
+      <!-- Pasos numerados de guía -->
+      <div class="p-3.5 rounded-2xl bg-[#07090e]/90 border border-white/10 space-y-2.5 text-xs text-slate-300">
+        <div class="flex items-start gap-2.5">
+          <span class="w-5 h-5 rounded-md bg-[#32c9e8]/20 border border-[#32c9e8]/40 text-[#32c9e8] font-mono font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5">1</span>
+          <p class="leading-relaxed">Entra a tu banca móvil y envía el monto exacto de <strong class="text-white font-mono" id="orderStepAmount">Bs. 82,42</strong> con los datos de arriba.</p>
+        </div>
+        <div class="flex items-start gap-2.5">
+          <span class="w-5 h-5 rounded-md bg-[#32c9e8]/20 border border-[#32c9e8]/40 text-[#32c9e8] font-mono font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5">2</span>
+          <p class="leading-relaxed">Ten a la mano los <strong class="text-white">últimos 6 números de la referencia</strong> que te dé el banco.</p>
+        </div>
+        <div class="flex items-start gap-2.5">
+          <span class="w-5 h-5 rounded-md bg-[#32c9e8]/20 border border-[#32c9e8]/40 text-[#32c9e8] font-mono font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5">3</span>
+          <p class="leading-relaxed">Pulsa <strong class="text-white">Ya realicé el pago</strong> para enviar tu reporte y validar la orden.</p>
         </div>
       </div>
 
@@ -1290,8 +1306,8 @@
   <!-- ============================================================== -->
   <!-- MODAL EMERGENTE: VERIFICAR PAGO (CON WHATSAPP Y CORREO OPCIONAL)-->
   <!-- ============================================================== -->
-  <div id="verifyPaymentPopup" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden items-center justify-center p-3 sm:p-4 overflow-y-auto no-scrollbar">
-    <div class="bg-[#0b101d] border border-white/20 rounded-3xl w-full max-w-md p-6 space-y-4 shadow-2xl relative my-auto">
+  <div id="verifyPaymentPopup" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden items-center justify-center p-2.5 sm:p-4 overflow-y-auto no-scrollbar">
+    <div class="bg-[#0b101d] border border-white/20 rounded-3xl w-full max-w-md p-4 sm:p-6 space-y-4 shadow-2xl relative my-auto">
       
       <div class="flex items-center justify-between pb-3 border-b border-white/10">
         <div>
@@ -1311,13 +1327,13 @@
             <button type="button" onclick="pasteReferenceDirectly()" class="px-2.5 py-1 rounded-lg bg-[#32c9e8]/10 border border-[#32c9e8]/30 hover:bg-[#32c9e8] text-[#32c9e8] hover:text-black text-[11px] font-gamer font-bold uppercase transition flex items-center gap-1 cursor-pointer">Pegar</button>
           </div>
 
-          <div class="flex justify-between gap-1.5 sm:gap-2">
-            <input type="text" maxlength="1" class="otp-box w-11 h-13 sm:w-12 sm:h-14 text-center font-mono font-bold text-xl text-white bg-[#07090e] border border-[#32c9e8]/50 rounded-xl focus:border-[#32c9e8] focus:outline-none">
-            <input type="text" maxlength="1" class="otp-box w-11 h-13 sm:w-12 sm:h-14 text-center font-mono font-bold text-xl text-white bg-[#07090e] border border-white/15 rounded-xl focus:border-[#32c9e8] focus:outline-none">
-            <input type="text" maxlength="1" class="otp-box w-11 h-13 sm:w-12 sm:h-14 text-center font-mono font-bold text-xl text-white bg-[#07090e] border border-white/15 rounded-xl focus:border-[#32c9e8] focus:outline-none">
-            <input type="text" maxlength="1" class="otp-box w-11 h-13 sm:w-12 sm:h-14 text-center font-mono font-bold text-xl text-white bg-[#07090e] border border-white/15 rounded-xl focus:border-[#32c9e8] focus:outline-none">
-            <input type="text" maxlength="1" class="otp-box w-11 h-13 sm:w-12 sm:h-14 text-center font-mono font-bold text-xl text-white bg-[#07090e] border border-white/15 rounded-xl focus:border-[#32c9e8] focus:outline-none">
-            <input type="text" maxlength="1" class="otp-box w-11 h-13 sm:w-12 sm:h-14 text-center font-mono font-bold text-xl text-white bg-[#07090e] border border-white/15 rounded-xl focus:border-[#32c9e8] focus:outline-none">
+          <div class="flex justify-between gap-1 sm:gap-2">
+            <input type="text" inputmode="numeric" maxlength="1" class="otp-box w-11 h-12 sm:w-12 sm:h-14 text-center font-mono font-bold text-xl text-white bg-[#07090e] border border-[#32c9e8]/50 rounded-xl focus:border-[#32c9e8] focus:outline-none">
+            <input type="text" inputmode="numeric" maxlength="1" class="otp-box w-11 h-12 sm:w-12 sm:h-14 text-center font-mono font-bold text-xl text-white bg-[#07090e] border border-white/15 rounded-xl focus:border-[#32c9e8] focus:outline-none">
+            <input type="text" inputmode="numeric" maxlength="1" class="otp-box w-11 h-12 sm:w-12 sm:h-14 text-center font-mono font-bold text-xl text-white bg-[#07090e] border border-white/15 rounded-xl focus:border-[#32c9e8] focus:outline-none">
+            <input type="text" inputmode="numeric" maxlength="1" class="otp-box w-11 h-12 sm:w-12 sm:h-14 text-center font-mono font-bold text-xl text-white bg-[#07090e] border border-white/15 rounded-xl focus:border-[#32c9e8] focus:outline-none">
+            <input type="text" inputmode="numeric" maxlength="1" class="otp-box w-11 h-12 sm:w-12 sm:h-14 text-center font-mono font-bold text-xl text-white bg-[#07090e] border border-white/15 rounded-xl focus:border-[#32c9e8] focus:outline-none">
+            <input type="text" inputmode="numeric" maxlength="1" class="otp-box w-11 h-12 sm:w-12 sm:h-14 text-center font-mono font-bold text-xl text-white bg-[#07090e] border border-white/15 rounded-xl focus:border-[#32c9e8] focus:outline-none">
           </div>
         </div>
 
@@ -1326,8 +1342,8 @@
             WhatsApp
           </label>
           <div class="flex gap-2">
-            <span class="flex items-center justify-center px-3 rounded-xl bg-[#07090e] border border-white/10 text-xs font-mono text-slate-400 shrink-0">+58</span>
-            <input type="tel" id="popupCustomerWhatsapp" placeholder="4241234567" maxlength="10" class="w-full bg-[#07090e] border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#32c9e8] font-mono">
+            <input type="text" id="popupCustomerWhatsappCode" value="+58" maxlength="5" inputmode="tel" aria-label="Código de país" class="w-16 text-center rounded-xl bg-[#07090e] border border-white/10 focus:border-[#32c9e8] text-xs font-mono text-slate-200 shrink-0 focus:outline-none">
+            <input type="tel" id="popupCustomerWhatsapp" placeholder="4241234567" maxlength="12" class="w-full bg-[#07090e] border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#32c9e8] font-mono">
           </div>
           <p class="text-[10px] text-slate-400">Por si acaso necesitamos contactarte sobre tu orden.</p>
         </div>
@@ -1336,7 +1352,8 @@
           <label class="block text-xs font-gamer font-bold text-slate-300 uppercase tracking-wider">
             Correo electrónico <span class="text-slate-500 font-normal lowercase">(opcional)</span>:
           </label>
-          <input type="email" id="popupCustomerEmail" placeholder="ejemplo@correo.com" class="w-full bg-[#07090e] border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#32c9e8]">
+          <input type="email" id="popupCustomerEmail" placeholder="ejemplo@correo.com" disabled class="w-full bg-[#07090e] border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-500 opacity-60 cursor-not-allowed focus:outline-none">
+          <p class="text-[10px] text-slate-400">Se necesita para recibir tu factura digital (inhabilitado por ahora).</p>
         </div>
 
         <div class="space-y-1">
@@ -2391,8 +2408,21 @@
 
     function handleUIDInput(val) {
       hideUIDError();
-      if (!val.trim()) clearUIDAction();
-      else updateStickyDetails();
+      const currentVal = (val || '').trim();
+      if (!currentVal) {
+        clearUIDAction();
+        return;
+      }
+      if (verifiedUID && currentVal !== verifiedUID) {
+        verifiedUID = '';
+        verifiedNick = '';
+        const chip = document.getElementById('flowSuggestedChip');
+        if (chip) {
+          chip.classList.add('hidden');
+          chip.classList.remove('flex');
+        }
+      }
+      updateStickyDetails();
     }
 
     function verifyUIDAction() {
@@ -2511,7 +2541,7 @@
       }
       if (hint) {
         if (currentProduct.isGame) {
-          hint.textContent = verifiedUID ? `Verificado: ${verifiedUID}` : 'Ingresa tu ID';
+          hint.textContent = verifiedUID ? `Verificado: ${verifiedUID}` : 'Verifica tu ID primero';
         } else {
           hint.textContent = customerEmail ? `Correo: ${customerEmail}` : 'Ingresa tu correo';
         }
@@ -2536,16 +2566,24 @@
 
       if (currentProduct.isGame) {
         const input = document.getElementById('flowUIDInput');
+        const verifyBtn = document.getElementById('flowVerifyUIDBtn');
         const val = input ? input.value.trim() : '';
 
         if (!val || val.length < 7 || !/^\d+$/.test(val)) {
           if (input) input.focus();
-          showUIDError('El ID de jugador debe tener al menos 7 dígitos numéricos.');
+          showUIDError('El ID de jugador debe tener al menos 7 dígitos numéricos y debes verificarlo.');
           if (input) input.scrollIntoView({ behavior: 'smooth', block: 'center' });
           return;
         }
-        verifiedUID = val;
-        verifiedNick = verifiedNick || 'Gamer_VE';
+
+        if (!verifiedUID || verifiedUID !== val) {
+          showUIDError('Primero debes presionar "VERIFICAR" en tu ID de jugador antes de continuar con el pago.');
+          if (verifyBtn) {
+            verifyBtn.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            verifyBtn.focus();
+          }
+          return;
+        }
       } else {
         const emailInput = document.getElementById('flowEmailInput');
         const emailVal = emailInput ? emailInput.value.trim() : '';
@@ -2589,6 +2627,8 @@
       if (detailsAccordion) detailsAccordion.open = false;
 
       document.getElementById('orderAmountValueDisplay').textContent = formattedMonto;
+      const stepAmountEl = document.getElementById('orderStepAmount');
+      if (stepAmountEl) stepAmountEl.textContent = `Bs. ${formattedMonto}`;
       document.getElementById('qrModalAmountDisplay').textContent = `Bs. ${formattedMonto}`;
       document.getElementById('bankCardBankName').textContent = 'Banco de Venezuela (0102)';
 
@@ -2726,6 +2766,7 @@
       boxes.forEach((box, idx) => {
         box.value = '';
         box.oninput = () => {
+          box.value = box.value.replace(/\D/g, '').slice(0, 1);
           if (box.value.length === 1 && idx < boxes.length - 1) boxes[idx + 1].focus();
         };
         box.onkeydown = (e) => {
@@ -2769,7 +2810,11 @@
     function handleFinalVerification(e) {
       e.preventDefault();
       const boxes = document.querySelectorAll('.otp-box');
-      const refCode = Array.from(boxes).map(b => b.value).join('');
+      const refCode = Array.from(boxes).map(b => b.value.replace(/\D/g, '')).join('');
+      const codeInput = document.getElementById('popupCustomerWhatsappCode');
+      let codeVal = codeInput ? codeInput.value.trim() : '+58';
+      if (!codeVal) codeVal = '+58';
+      if (!codeVal.startsWith('+')) codeVal = `+${codeVal}`;
       const whatsappInput = document.getElementById('popupCustomerWhatsapp');
       const whatsappVal = whatsappInput ? whatsappInput.value.trim() : '';
       const emailInput = document.getElementById('popupCustomerEmail');
@@ -2778,7 +2823,7 @@
       const check = document.getElementById('popupDeclarationCheck').checked;
 
       if (refCode.length < 6) {
-        showPopupError('Debes ingresar los 6 dígitos completos de la referencia.');
+        showPopupError('Debes ingresar los 6 dígitos numéricos completos de la referencia.');
         return;
       }
       if (!whatsappVal || whatsappVal.length < 7) {
@@ -2795,7 +2840,7 @@
         return;
       }
 
-      customerWhatsapp = whatsappVal;
+      customerWhatsapp = `${codeVal} ${whatsappVal}`;
       customerEmail = emailVal || 'cliente@laferiadelgamer.com';
       closeVerificationPopup();
       if (orderCountdownInterval) clearInterval(orderCountdownInterval);
@@ -2846,7 +2891,7 @@
       }
 
       const receiptWhatsapp = document.getElementById('receiptWhatsapp');
-      if (receiptWhatsapp) receiptWhatsapp.textContent = `+58 ${customerWhatsapp}`;
+      if (receiptWhatsapp) receiptWhatsapp.textContent = customerWhatsapp;
 
       document.getElementById('mainStoreContainer').classList.add('hidden');
       document.getElementById('fullCatalogPage').classList.add('hidden');
@@ -2967,7 +3012,7 @@
       for (let i = 0; i < 4; i++) {
         const fill = document.getElementById(`dot-fill-${i}`);
         if (fill) {
-          fill.style.width = i === activeCarouselIndex ? '0%' : '0%';
+          fill.style.width = '0%';
         }
       }
 
