@@ -466,31 +466,35 @@
 
     <!-- SECCIÓN HERO CON 4 BANNERS Y BOTÓN INTERACTIVO EN EL CUARTO -->
     <section id="inicio" class="relative rounded-2xl sm:rounded-3xl overflow-hidden border border-white/10 bg-[#080d19] shadow-2xl group scroll-mt-24">
-      <div class="relative w-full aspect-[16/9] overflow-hidden">
-        
-        <div class="carousel-slide absolute inset-0 transition-opacity duration-700 ease-in-out opacity-100">
-          <img src="images/Pagina Web post1 .webp" alt="Banner Gran Apertura" class="w-full h-full object-cover object-center" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1600&q=80';">
-        </div>
-        
-        <div class="carousel-slide absolute inset-0 transition-opacity duration-700 ease-in-out opacity-0 pointer-events-none">
-          <img src="images/Pagina Web post2.webp" alt="Banner Pases y Diamantes" class="w-full h-full object-cover object-center" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1600&q=80';">
-        </div>
-        
-        <div class="carousel-slide absolute inset-0 transition-opacity duration-700 ease-in-out opacity-0 pointer-events-none">
-          <img src="images/Pagina Web post3.webp" alt="Banner Streaming y Gift Cards" class="w-full h-full object-cover object-center" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=1600&q=80';">
+      <div id="heroCarouselViewport" class="relative w-full aspect-[16/9] overflow-hidden select-none touch-pan-y">
+        <div id="heroCarouselTrack" class="flex w-full h-full transition-transform duration-500 ease-out">
+          
+          <div class="carousel-slide w-full h-full shrink-0">
+            <img src="images/Pagina Web post1 .webp" alt="Banner Gran Apertura" draggable="false" class="w-full h-full object-cover object-center" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1600&q=80';">
+          </div>
+          
+          <div class="carousel-slide w-full h-full shrink-0">
+            <img src="images/Pagina Web post2.webp" alt="Banner Pases y Diamantes" draggable="false" class="w-full h-full object-cover object-center" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1600&q=80';">
+          </div>
+          
+          <div class="carousel-slide w-full h-full shrink-0">
+            <img src="images/Pagina Web post3.webp" alt="Banner Streaming y Gift Cards" draggable="false" class="w-full h-full object-cover object-center" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=1600&q=80';">
+          </div>
+
+          <div class="carousel-slide w-full h-full shrink-0">
+            <a href="https://whatsapp.com/channel/0029VbCR42o60eBmIFWjuM14" target="_blank" class="block w-full h-full focus:outline-none cursor-pointer group/banner">
+              <img src="images/Pagina Web post4.webp" alt="Únete a la Comunidad en WhatsApp" draggable="false" class="w-full h-full object-cover object-center transition-transform duration-500 group-hover/banner:scale-102" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1614680376593-902f749f7ffc?auto=format&fit=crop&w=1600&q=80';">
+            </a>
+          </div>
+
         </div>
 
-        <div class="carousel-slide absolute inset-0 transition-opacity duration-700 ease-in-out opacity-0 pointer-events-none">
-          <a href="https://whatsapp.com/channel/0029VbCR42o60eBmIFWjuM14" target="_blank" class="block w-full h-full focus:outline-none cursor-pointer group/banner">
-            <img src="images/Pagina Web post4.webp" alt="Únete a la Comunidad en WhatsApp" class="w-full h-full object-cover object-center transition-transform duration-500 group-hover/banner:scale-102" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1614680376593-902f749f7ffc?auto=format&fit=crop&w=1600&q=80';">
-          </a>
-        </div>
-
-        <button onclick="prevSlide()" class="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-black/40 hover:bg-[#32c9e8] text-white hover:text-black flex items-center justify-center backdrop-blur-sm border border-white/10 transition-all opacity-70 group-hover:opacity-100 cursor-pointer" aria-label="Anterior">
-          <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        <!-- Flechas solo en escritorio -->
+        <button onclick="prevSlide()" class="hidden sm:flex absolute left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/40 hover:bg-[#32c9e8] text-white hover:text-black items-center justify-center backdrop-blur-sm border border-white/10 transition-all opacity-70 group-hover:opacity-100 cursor-pointer" aria-label="Anterior">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
         </button>
-        <button onclick="nextSlide()" class="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-black/40 hover:bg-[#32c9e8] text-white hover:text-black flex items-center justify-center backdrop-blur-sm border border-white/10 transition-all opacity-70 group-hover:opacity-100 cursor-pointer" aria-label="Siguiente">
-          <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        <button onclick="nextSlide()" class="hidden sm:flex absolute right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/40 hover:bg-[#32c9e8] text-white hover:text-black items-center justify-center backdrop-blur-sm border border-white/10 transition-all opacity-70 group-hover:opacity-100 cursor-pointer" aria-label="Siguiente">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
         </button>
 
         <div class="absolute bottom-2 sm:bottom-3 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/10">
@@ -1232,8 +1236,8 @@
       <div class="space-y-1 text-xs pt-1">
         <strong class="block font-gamer font-bold text-sm text-white uppercase tracking-wider">Cristian Ramos</strong>
         <span class="block text-slate-400 font-medium">Banco de Venezuela (0102)</span>
-        <span class="block text-slate-400 font-mono">CI: 10724488</span>
-        <span class="block text-slate-400 font-mono">TEL: 04245859850</span>
+        <span class="block text-slate-400 font-mono">CI: 28491048</span>
+        <span class="block text-slate-400 font-mono">TEL: 04145649167</span>
         <div class="pt-2">
           <span class="block text-[10px] font-gamer uppercase tracking-widest text-slate-500">Monto exacto</span>
           <strong id="qrModalAmountDisplay" class="font-gamer font-bold text-lg text-[#32c9e8]">Bs. 82,42</strong>
@@ -1420,6 +1424,9 @@
     const EXCHANGE_RATE = 78.50;
     let activeCarouselIndex = 0;
     let carouselInterval = null;
+    let touchStartX = 0;
+    let touchCurrentX = 0;
+    let isSwipingHero = false;
     let currentProduct = null;
     let currentPackage = null;
     let currentPackTab = 'diamantes';
@@ -2940,15 +2947,16 @@
       startCarouselTimer();
     }
 
-    function showSlide(idx) {
-      const s = document.querySelectorAll('.carousel-slide');
-      s.forEach((slide, i) => {
-        if (i === idx) {
-          slide.classList.remove('opacity-0', 'pointer-events-none');
-        } else {
-          slide.classList.add('opacity-0', 'pointer-events-none');
-        }
-      });
+    function showSlide(idx, dragOffsetPx = 0) {
+      const track = document.getElementById('heroCarouselTrack');
+      const viewport = document.getElementById('heroCarouselViewport');
+      if (track && viewport) {
+        const w = viewport.clientWidth || 1;
+        const basePct = -(idx * 100);
+        const dragPct = (dragOffsetPx / w) * 100;
+        track.style.transform = `translateX(${basePct + dragPct}%)`;
+      }
+
       for (let i = 0; i < 4; i++) {
         const dot = document.getElementById(`dot-${i}`);
         if (dot) {
@@ -2962,11 +2970,51 @@
       activeCarouselIndex = idx;
     }
 
-    window.addEventListener('resize', renderZigzagLights);
+    function initHeroTouchSwipe() {
+      const viewport = document.getElementById('heroCarouselViewport');
+      const track = document.getElementById('heroCarouselTrack');
+      if (!viewport || !track) return;
+
+      viewport.addEventListener('touchstart', (e) => {
+        if (!e.touches || !e.touches.length) return;
+        touchStartX = e.touches[0].clientX;
+        touchCurrentX = touchStartX;
+        isSwipingHero = true;
+        track.classList.remove('duration-500');
+        if (carouselInterval) clearInterval(carouselInterval);
+      }, { passive: true });
+
+      viewport.addEventListener('touchmove', (e) => {
+        if (!isSwipingHero || !e.touches || !e.touches.length) return;
+        touchCurrentX = e.touches[0].clientX;
+        showSlide(activeCarouselIndex, touchCurrentX - touchStartX);
+      }, { passive: true });
+
+      viewport.addEventListener('touchend', () => {
+        if (!isSwipingHero) return;
+        isSwipingHero = false;
+        track.classList.add('duration-500');
+        const deltaX = touchCurrentX - touchStartX;
+        if (deltaX < -45) {
+          activeCarouselIndex = (activeCarouselIndex + 1) % 4;
+        } else if (deltaX > 45) {
+          activeCarouselIndex = (activeCarouselIndex - 1 + 4) % 4;
+        }
+        showSlide(activeCarouselIndex, 0);
+        startCarouselTimer();
+      }, { passive: true });
+    }
+
+    window.addEventListener('resize', () => {
+      renderZigzagLights();
+      showSlide(activeCarouselIndex, 0);
+    });
 
     document.addEventListener('DOMContentLoaded', () => {
       syncPaymentQRImages();
       renderAllSections();
+      showSlide(0, 0);
+      initHeroTouchSwipe();
       startCarouselTimer();
       initLfgSnow();
       renderZigzagLights();
