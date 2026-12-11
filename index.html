@@ -488,7 +488,7 @@
   <!-- ============================================================== -->
   <main id="mainStoreContainer" class="max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 pt-3 pb-5 sm:pt-4 sm:pb-6 space-y-6 sm:space-y-8 relative z-10">
 
-    <!-- SECCIÓN HERO CON 4 BANNERS Y BOTÓN INTERACTIVO EN EL CUARTO -->
+    <!-- SECCIÓN HERO CON 5 BANNERS Y BOTÓN INTERACTIVO EN EL ÚLTIMO -->
     <section id="inicio" class="relative rounded-2xl sm:rounded-3xl overflow-hidden border border-white/10 bg-[#080d19] shadow-2xl group scroll-mt-24">
       <div id="heroCarouselViewport" class="relative w-full aspect-[16/9] overflow-hidden select-none touch-pan-y">
         <div id="heroCarouselTrack" class="flex w-full h-full transition-transform duration-500 ease-out">
@@ -503,6 +503,11 @@
           
           <div class="carousel-slide w-full h-full shrink-0">
             <img src="images/Pagina Web post3.webp" alt="Banner Streaming y Gift Cards" draggable="false" class="w-full h-full object-cover object-center" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=1600&q=80';">
+          </div>
+
+          <!-- BANNER PENÚLTIMO (POSICIÓN 4 DE 5): PON AQUÍ LA URL DE TU IMAGEN -->
+          <div class="carousel-slide w-full h-full shrink-0">
+            <img src="images/Pagina Web post5.webp" alt="Banner Promocional" draggable="false" class="w-full h-full object-cover object-center" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1542751110-97427bbecf20?auto=format&fit=crop&w=1600&q=80';">
           </div>
 
           <div class="carousel-slide w-full h-full shrink-0">
@@ -533,6 +538,9 @@
           </button>
           <button onclick="goToSlide(3)" id="dot-3" class="lfg-hero-dot cursor-pointer" aria-label="Ir a diapositiva 4">
             <span id="dot-fill-3" class="lfg-hero-dot-fill"></span>
+          </button>
+          <button onclick="goToSlide(4)" id="dot-4" class="lfg-hero-dot cursor-pointer" aria-label="Ir a diapositiva 5">
+            <span id="dot-fill-4" class="lfg-hero-dot-fill"></span>
           </button>
         </div>
       </div>
@@ -1493,6 +1501,10 @@
     let lastFormattedTotal = 'Bs. 82,42';
     let orderCountdownInterval = null;
     let toastTimeout = null;
+
+    function getHeroSlideCount() {
+      return document.querySelectorAll('#heroCarouselTrack .carousel-slide').length || 1;
+    }
 
     function syncPaymentQRImages() {
       document.querySelectorAll('.payment-qr-img').forEach(img => {
@@ -3009,7 +3021,8 @@
         heroProgressRAF = null;
       }
 
-      for (let i = 0; i < 4; i++) {
+      const totalSlides = getHeroSlideCount();
+      for (let i = 0; i < totalSlides; i++) {
         const fill = document.getElementById(`dot-fill-${i}`);
         if (fill) {
           fill.style.width = '0%';
@@ -3036,21 +3049,24 @@
     function startCarouselTimer() {
       if (carouselInterval) clearInterval(carouselInterval);
       updateHeroProgressBar();
+      const totalSlides = getHeroSlideCount();
       carouselInterval = setInterval(() => {
-        activeCarouselIndex = (activeCarouselIndex + 1) % 4;
+        activeCarouselIndex = (activeCarouselIndex + 1) % totalSlides;
         showSlide(activeCarouselIndex, 0);
         updateHeroProgressBar();
       }, HERO_SLIDE_DURATION);
     }
 
     function prevSlide() {
-      activeCarouselIndex = (activeCarouselIndex - 1 + 4) % 4;
+      const totalSlides = getHeroSlideCount();
+      activeCarouselIndex = (activeCarouselIndex - 1 + totalSlides) % totalSlides;
       showSlide(activeCarouselIndex, 0);
       startCarouselTimer();
     }
     
     function nextSlide() {
-      activeCarouselIndex = (activeCarouselIndex + 1) % 4;
+      const totalSlides = getHeroSlideCount();
+      activeCarouselIndex = (activeCarouselIndex + 1) % totalSlides;
       showSlide(activeCarouselIndex, 0);
       startCarouselTimer();
     }
@@ -3061,26 +3077,28 @@
     }
 
     function showSlide(idx, dragOffsetPx = 0) {
+      const totalSlides = getHeroSlideCount();
+      const safeIdx = ((idx % totalSlides) + totalSlides) % totalSlides;
       const track = document.getElementById('heroCarouselTrack');
       const viewport = document.getElementById('heroCarouselViewport');
       if (track && viewport) {
         const w = viewport.clientWidth || 1;
-        const basePct = -(idx * 100);
+        const basePct = -(safeIdx * 100);
         const dragPct = (dragOffsetPx / w) * 100;
         track.style.transform = `translateX(${basePct + dragPct}%)`;
       }
 
-      for (let i = 0; i < 4; i++) {
+      for (let i = 0; i < totalSlides; i++) {
         const dot = document.getElementById(`dot-${i}`);
         if (dot) {
-          if (i === idx) {
+          if (i === safeIdx) {
             dot.classList.add('is-active');
           } else {
             dot.classList.remove('is-active');
           }
         }
       }
-      activeCarouselIndex = idx;
+      activeCarouselIndex = safeIdx;
     }
 
     function initHeroTouchSwipe() {
@@ -3108,11 +3126,12 @@
         if (!isSwipingHero) return;
         isSwipingHero = false;
         track.classList.add('duration-500');
+        const totalSlides = getHeroSlideCount();
         const deltaX = touchCurrentX - touchStartX;
         if (deltaX < -45) {
-          activeCarouselIndex = (activeCarouselIndex + 1) % 4;
+          activeCarouselIndex = (activeCarouselIndex + 1) % totalSlides;
         } else if (deltaX > 45) {
-          activeCarouselIndex = (activeCarouselIndex - 1 + 4) % 4;
+          activeCarouselIndex = (activeCarouselIndex - 1 + totalSlides) % totalSlides;
         }
         showSlide(activeCarouselIndex, 0);
         startCarouselTimer();
