@@ -97,6 +97,101 @@
         filter: blur(4px);
       }
     }
+
+    /* ============================================================ */
+    /* DECORACIÓN PRINCIPAL DE NAVIDAD (GUIRNALDA + RAMAS DE PINO)  */
+    /* ============================================================ */
+    .lfg-top-festive-zone {
+      position: relative;
+      width: 100%;
+      z-index: 35;
+      background: linear-gradient(180deg, rgba(50, 201, 232, 0.11) 0%, rgba(7, 9, 14, 0.35) 100%);
+      border-bottom: 1px solid rgba(50, 201, 232, 0.14);
+    }
+
+    .lfg-xmas-banner-bar {
+      position: relative;
+      width: 100%;
+      height: 34px;
+      pointer-events: none;
+      z-index: 35;
+      overflow: visible;
+      margin-top: -1px;
+    }
+    .lfg-pine-corner {
+      position: absolute;
+      top: -6px;
+      width: 82px;
+      height: 76px;
+      z-index: 38;
+      pointer-events: none;
+    }
+    @media (min-width: 640px) {
+      .lfg-pine-corner {
+        width: 135px;
+        height: 115px;
+        top: -8px;
+      }
+    }
+    .lfg-pine-left { left: -4px; }
+    .lfg-pine-right { right: -4px; transform: scaleX(-1); }
+
+    .lfg-zigzag-track {
+      position: relative;
+      width: 100%;
+      height: 32px;
+      overflow: hidden;
+    }
+    .lfg-zigzag-bulbs {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      width: 100%;
+      padding: 0 6px;
+      position: relative;
+      z-index: 2;
+    }
+    .lfg-bulb-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex-shrink: 0;
+      animation: lfgTwinkle 1.9s ease-in-out infinite;
+    }
+    .lfg-bulb-node:nth-child(odd) {
+      margin-top: 2px;
+      animation-delay: -0.95s;
+    }
+    .lfg-bulb-node:nth-child(even) {
+      margin-top: 12px;
+    }
+    .lfg-bulb-socket {
+      width: 5px;
+      height: 3px;
+      background: #334155;
+      border-radius: 1px;
+    }
+    .lfg-bulb-body {
+      width: 7px;
+      height: 11px;
+      border-radius: 3px 3px 50% 50%;
+    }
+    @media (min-width: 640px) {
+      .lfg-bulb-body {
+        width: 8px;
+        height: 13px;
+      }
+    }
+    @keyframes lfgTwinkle {
+      0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 0.45;
+        transform: scale(0.92);
+      }
+    }
   </style>
 </head>
 
@@ -105,35 +200,89 @@
   <!-- FONDO CON TEXTURA ADAPTADA A MÓVIL Y ESCRITORIO -->
   <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
     <div class="absolute inset-0 bg-[#07090e]"></div>
-    <img src="images/eliminar.webp" alt="Background Texture" class="lfg-redeem-bg-img w-full h-full">
+    <img src="images/fondo-paginaCANJEO.webp" alt="Background Texture" class="lfg-redeem-bg-img w-full h-full">
     <div class="absolute inset-0 bg-gradient-to-t from-[#07090e] via-[#07090e]/35 sm:via-transparent to-[#07090e]/80"></div>
   </div>
 
   <!-- BARRA DE NAVEGACIÓN SUPERIOR -->
   <header class="sticky top-0 z-40 backdrop-blur-xl bg-[#07090e]/95 border-b border-white/10 transition-all">
-    <div class="max-w-7xl mx-auto px-4 h-16 sm:h-20 flex items-center justify-between">
+    <div class="max-w-7xl mx-auto px-3 sm:px-4 h-16 sm:h-20 flex items-center justify-between gap-2">
       
-      <a href="LAFERIADELGAMER-PAGINA.html" class="flex items-center gap-3 group focus:outline-none cursor-pointer">
-        <div class="w-10 h-10 sm:w-14 sm:h-14 rounded-xl flex items-center justify-center transition-transform duration-300 group-hover:scale-105 shrink-0 overflow-hidden">
+      <a href="LAFERIADELGAMER-PAGINA.html" class="flex items-center gap-2.5 sm:gap-3 group focus:outline-none cursor-pointer min-w-0">
+        <div class="w-9 h-9 sm:w-14 sm:h-14 rounded-xl flex items-center justify-center transition-transform duration-300 group-hover:scale-105 shrink-0 overflow-hidden">
           <img src="images/logo.webp" alt="Logo La Feria del Gamer" class="w-full h-full object-contain">
         </div>
         <div class="flex flex-col min-w-0">
-          <span class="font-gamer font-bold text-sm sm:text-lg tracking-wider text-white uppercase group-hover:text-[#32c9e8] transition-colors truncate">
+          <span class="font-gamer font-bold text-sm sm:text-lg tracking-wider text-white uppercase group-hover:text-[#32c9e8] transition-colors leading-tight truncate">
             LA FERIA <span class="text-[#32c9e8]">DEL GAMER</span>
           </span>
-          <span class="text-[9px] tracking-widest text-slate-400 font-medium -mt-1 hidden sm:block">
+          <span class="text-[7px] sm:text-[9px] tracking-[0.12em] sm:tracking-widest text-slate-400 font-medium leading-tight truncate">
             CENTRO DE RECARGAS Y PREMIOS
           </span>
         </div>
       </a>
 
-      <a href="LAFERIADELGAMER-PAGINA.html" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#0d1322] border border-white/10 hover:border-[#32c9e8] text-xs font-gamer font-bold tracking-wider text-slate-200 hover:text-[#32c9e8] uppercase transition shadow cursor-pointer">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+      <a href="LAFERIADELGAMER-PAGINA.html" class="inline-flex items-center gap-1.5 sm:gap-2 px-3 py-2 sm:px-3.5 sm:py-2 rounded-xl bg-[#0d1322] border border-white/10 hover:border-[#32c9e8] text-[10px] sm:text-xs font-gamer font-bold tracking-wider text-slate-200 hover:text-[#32c9e8] uppercase transition shadow cursor-pointer shrink-0">
+        <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
         <span>Volver a la Tienda</span>
       </a>
 
     </div>
   </header>
+
+  <!-- DECORACIÓN PRINCIPAL DE NAVIDAD -->
+  <div class="lfg-top-festive-zone">
+    <div id="lfgHolidayLights" class="lfg-xmas-banner-bar" aria-hidden="true">
+      <svg class="lfg-pine-corner lfg-pine-left" viewBox="0 0 140 120" fill="none">
+        <path d="M0,4 Q55,16 115,32" stroke="#14532d" stroke-width="4" stroke-linecap="round"/>
+        <path d="M0,18 Q40,42 75,85" stroke="#14532d" stroke-width="3.5" stroke-linecap="round"/>
+        <g stroke="#166534" stroke-width="2" stroke-linecap="round">
+          <path d="M12,6 L22,0 M18,8 L30,2 M28,10 L42,4 M38,13 L54,6 M50,16 L66,10 M62,19 L78,13 M75,22 L92,16 M88,26 L104,20"/>
+          <path d="M12,8 L18,18 M22,10 L28,22 M34,13 L40,26 M46,16 L52,29 M58,19 L64,32 M70,22 L76,35 M82,25 L88,38"/>
+          <path d="M8,24 L2,36 M16,32 L8,46 M26,42 L16,58 M36,52 L24,68 M46,62 L34,78 M56,72 L44,88"/>
+          <path d="M14,24 L26,28 M24,34 L36,38 M34,44 L46,48 M44,54 L56,58 M54,64 L66,68"/>
+        </g>
+        <g stroke="#22c55e" stroke-width="1.3" stroke-linecap="round" opacity="0.7">
+          <path d="M24,11 L35,6 M44,15 L57,10 M68,21 L82,16 M20,35 L12,48 M40,56 L30,70"/>
+        </g>
+        <line x1="48" y1="16" x2="48" y2="28" stroke="#94a3b8" stroke-width="1"/>
+        <circle cx="48" cy="34" r="6" fill="#eab308"/>
+        <circle cx="46" cy="32" r="2" fill="#fef08a"/>
+
+        <line x1="28" y1="45" x2="28" y2="62" stroke="#94a3b8" stroke-width="1"/>
+        <circle cx="28" cy="69" r="7" fill="#ef4444"/>
+        <circle cx="26" cy="67" r="2.2" fill="#fca5a5"/>
+      </svg>
+
+      <svg class="lfg-pine-corner lfg-pine-right" viewBox="0 0 140 120" fill="none">
+        <path d="M0,4 Q55,16 115,32" stroke="#14532d" stroke-width="4" stroke-linecap="round"/>
+        <path d="M0,18 Q40,42 75,85" stroke="#14532d" stroke-width="3.5" stroke-linecap="round"/>
+        <g stroke="#166534" stroke-width="2" stroke-linecap="round">
+          <path d="M12,6 L22,0 M18,8 L30,2 M28,10 L42,4 M38,13 L54,6 M50,16 L66,10 M62,19 L78,13 M75,22 L92,16 M88,26 L104,20"/>
+          <path d="M12,8 L18,18 M22,10 L28,22 M34,13 L40,26 M46,16 L52,29 M58,19 L64,32 M70,22 L76,35 M82,25 L88,38"/>
+          <path d="M8,24 L2,36 M16,32 L8,46 M26,42 L16,58 M36,52 L24,68 M46,62 L34,78 M56,72 L44,88"/>
+          <path d="M14,24 L26,28 M24,34 L36,38 M34,44 L46,48 M44,54 L56,58 M54,64 L66,68"/>
+        </g>
+        <g stroke="#22c55e" stroke-width="1.3" stroke-linecap="round" opacity="0.7">
+          <path d="M24,11 L35,6 M44,15 L57,10 M68,21 L82,16 M20,35 L12,48 M40,56 L30,70"/>
+        </g>
+        <line x1="48" y1="16" x2="48" y2="28" stroke="#94a3b8" stroke-width="1"/>
+        <circle cx="48" cy="34" r="6" fill="#eab308"/>
+        <circle cx="46" cy="32" r="2" fill="#fef08a"/>
+
+        <line x1="28" y1="45" x2="28" y2="62" stroke="#94a3b8" stroke-width="1"/>
+        <circle cx="28" cy="69" r="7" fill="#ef4444"/>
+        <circle cx="26" cy="67" r="2.2" fill="#fca5a5"/>
+      </svg>
+
+      <div class="lfg-zigzag-track">
+        <svg id="lfgZigzagSvg" class="absolute inset-0 w-full h-full pointer-events-none" preserveAspectRatio="none">
+          <polyline id="lfgZigzagWire" fill="none" stroke="rgba(148, 163, 184, 0.28)" stroke-width="1.3"/>
+        </svg>
+        <div id="lfgZigzagBulbs" class="lfg-zigzag-bulbs"></div>
+      </div>
+    </div>
+  </div>
 
   <!-- CONTENIDO PRINCIPAL: TARJETA CENTRAL DE CANJE -->
   <main class="max-w-xl w-full mx-auto px-4 py-10 sm:py-20 my-auto flex flex-col items-center justify-center relative z-10">
@@ -192,6 +341,7 @@
               type="text" 
               id="redeemUIDInput" 
               maxlength="12" 
+              oninput="handleUIDInputChange()"
               placeholder="Ej: 12345678" 
               class="w-full bg-[#0c1220] border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white font-mono placeholder-slate-500 focus:outline-none focus:border-[#32c9e8]"
             >
@@ -290,13 +440,18 @@
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
         
         <div class="space-y-4">
-          <div class="flex items-center gap-3">
+          <div class="flex items-center gap-3 min-w-0">
             <div class="w-10 h-10 rounded-xl overflow-hidden shrink-0 flex items-center justify-center">
               <img src="images/logo.webp" alt="Logo La Feria del Gamer" class="w-full h-full object-contain">
             </div>
-            <span class="font-gamer font-bold text-lg tracking-wider text-white uppercase">
-              LA FERIA <span class="text-[#32c9e8]">DEL GAMER</span>
-            </span>
+            <div class="flex flex-col min-w-0">
+              <span class="font-gamer font-bold text-lg tracking-wider text-white uppercase leading-tight truncate">
+                LA FERIA <span class="text-[#32c9e8]">DEL GAMER</span>
+              </span>
+              <span class="text-[7px] sm:text-[9px] tracking-[0.12em] sm:tracking-widest text-slate-400 font-medium leading-tight truncate">
+                CENTRO DE RECARGAS Y PREMIOS
+              </span>
+            </div>
           </div>
           <p class="text-xs text-slate-400 leading-relaxed">
             Tu tienda gamer de confianza en Venezuela para recargas automáticas y manuales, suscripciones de streaming y tarjetas de regalo.
@@ -366,11 +521,36 @@
     </div>
   </footer>
 
-  <!-- SCRIPT DE FORMATO AUTOMÁTICO Y FLUJO DE CANJE -->
+  <!-- SCRIPT DE FORMATO AUTOMÁTICO, VALIDACIONES Y FLUJO DE CANJE -->
   <script>
     let verifiedRedeemUID = '';
     let verifiedRedeemNick = '';
     let currentValidatedCode = '';
+    const MIN_UID_DIGITS = 7;
+
+    // Códigos/PIN ya utilizados (puedes agregar o quitar los que necesites)
+    const usedRedeemCodes = new Set([
+      'LFG-USAD-2026',
+      'LFG-USED-0001'
+    ]);
+
+    function showRedeemError(msg) {
+      const errBox = document.getElementById('redeemErrorBox');
+      const errText = document.getElementById('redeemErrorText');
+      if (errBox && errText) {
+        errText.textContent = msg;
+        errBox.classList.remove('hidden');
+        errBox.classList.add('flex');
+      }
+    }
+
+    function hideRedeemError() {
+      const errBox = document.getElementById('redeemErrorBox');
+      if (errBox) {
+        errBox.classList.add('hidden');
+        errBox.classList.remove('flex');
+      }
+    }
 
     function formatRedeemCode(input) {
       let v = input.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
@@ -381,26 +561,52 @@
         v = v.slice(0, 8) + '-' + v.slice(8, 12);
       }
       input.value = v;
+      hideRedeemError();
+    }
+
+    function handleUIDInputChange() {
+      hideRedeemError();
+      if (verifiedRedeemUID) {
+        verifiedRedeemUID = '';
+        verifiedRedeemNick = '';
+        const chip = document.getElementById('redeemSuggestedChip');
+        if (chip) {
+          chip.classList.add('hidden');
+          chip.classList.remove('flex');
+        }
+      }
+    }
+
+    function validateRedeemUID(val) {
+      if (!val) {
+        return 'Ingresa tu Player ID (UID) de destino.';
+      }
+      if (!/^\d+$/.test(val)) {
+        return 'El ID ingresado es inválido: solo debe contener números.';
+      }
+      if (val.length < MIN_UID_DIGITS) {
+        return `El ID ingresado es inválido o incompleto: debe tener como mínimo ${MIN_UID_DIGITS} dígitos.`;
+      }
+      return '';
     }
 
     function handleRedeemProcess(e) {
       e.preventDefault();
       const codeInput = document.getElementById('redeemCodeInput');
       const codeVal = codeInput.value.trim().toUpperCase();
-      const errBox = document.getElementById('redeemErrorBox');
-      const errText = document.getElementById('redeemErrorText');
       const btn = document.getElementById('verifyCodeBtn');
-      const stepCode = document.getElementById('stepCodeContainer');
       const stepUID = document.getElementById('stepUIDContainer');
 
-      errBox.classList.add('hidden');
-      errBox.classList.remove('flex');
+      hideRedeemError();
 
       if (stepUID.classList.contains('hidden')) {
         if (!/^LFG-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(codeVal)) {
-          errText.textContent = 'El formato debe ser LFG-XXXX-XXXX';
-          errBox.classList.remove('hidden');
-          errBox.classList.add('flex');
+          showRedeemError('El código o PIN es inválido. El formato debe ser LFG-XXXX-XXXX.');
+          return;
+        }
+
+        if (usedRedeemCodes.has(codeVal)) {
+          showRedeemError('Este código o PIN ya fue utilizado anteriormente y no se puede volver a canjear.');
           return;
         }
 
@@ -409,12 +615,16 @@
 
         setTimeout(() => {
           btn.disabled = false;
-          
+
+          if (usedRedeemCodes.has(codeVal)) {
+            btn.innerHTML = 'Verificar código';
+            showRedeemError('Este código o PIN ya fue utilizado anteriormente y no se puede volver a canjear.');
+            return;
+          }
+
           if (codeVal.startsWith('X') || codeVal === 'LFG-ERROR-0000') {
             btn.innerHTML = 'Verificar código';
-            errText.textContent = '✕ El código ingresado no existe o ya fue utilizado.';
-            errBox.classList.remove('hidden');
-            errBox.classList.add('flex');
+            showRedeemError('El código o PIN ingresado es inválido o no existe.');
             return;
           }
 
@@ -429,11 +639,17 @@
       } else {
         const uidInput = document.getElementById('redeemUIDInput');
         const uidVal = uidInput ? uidInput.value.trim() : '';
+        const uidErr = validateRedeemUID(uidVal);
 
-        if (!verifiedRedeemUID) {
-          errText.textContent = 'Debes ingresar y verificar tu Player ID (UID) antes de canjear.';
-          errBox.classList.remove('hidden');
-          errBox.classList.add('flex');
+        if (uidErr) {
+          verifiedRedeemUID = '';
+          showRedeemError(uidErr);
+          if (uidInput) uidInput.focus();
+          return;
+        }
+
+        if (!verifiedRedeemUID || verifiedRedeemUID !== uidVal) {
+          showRedeemError('Primero presiona "Verificar" en tu Player ID (UID) para confirmar la cuenta.');
           return;
         }
 
@@ -443,6 +659,8 @@
         setTimeout(() => {
           btn.disabled = false;
           btn.innerHTML = '¡Canjear Premio!';
+
+          usedRedeemCodes.add(currentValidatedCode);
 
           document.getElementById('modalDisplayCode').textContent = currentValidatedCode;
           document.getElementById('modalDisplayUID').textContent = verifiedRedeemUID;
@@ -456,17 +674,19 @@
       const uidInput = document.getElementById('redeemUIDInput');
       const val = uidInput ? uidInput.value.trim() : '';
       const btn = document.getElementById('verifyUIDBtn');
-      const errBox = document.getElementById('redeemErrorBox');
-      const errText = document.getElementById('redeemErrorText');
       const chip = document.getElementById('redeemSuggestedChip');
 
-      errBox.classList.add('hidden');
-      errBox.classList.remove('flex');
+      hideRedeemError();
 
-      if (!val || val.length < 4) {
-        errText.textContent = 'Por favor ingresa un ID / UID de jugador válido.';
-        errBox.classList.remove('hidden');
-        errBox.classList.add('flex');
+      const uidErr = validateRedeemUID(val);
+      if (uidErr) {
+        verifiedRedeemUID = '';
+        if (chip) {
+          chip.classList.add('hidden');
+          chip.classList.remove('flex');
+        }
+        showRedeemError(uidErr);
+        if (uidInput) uidInput.focus();
         return;
       }
 
@@ -491,11 +711,57 @@
     function resetRedeemUID() {
       verifiedRedeemUID = '';
       verifiedRedeemNick = '';
+      hideRedeemError();
       const uidInput = document.getElementById('redeemUIDInput');
       uidInput.value = '';
       uidInput.disabled = false;
       document.getElementById('redeemSuggestedChip').classList.add('hidden');
       document.getElementById('redeemSuggestedChip').classList.remove('flex');
+    }
+
+    function renderZigzagLights() {
+      const container = document.getElementById('lfgZigzagBulbs');
+      const wire = document.getElementById('lfgZigzagWire');
+      if (!container || !wire) return;
+
+      const width = window.innerWidth;
+      const step = width < 640 ? 32 : 44;
+      const count = Math.max(8, Math.floor(width / step));
+
+      const palette = [
+        { bg: '#ef4444', glow: '0 0 8px #ef4444, 0 0 14px rgba(239,68,68,0.7)' },
+        { bg: '#facc15', glow: '0 0 8px #facc15, 0 0 14px rgba(250,204,21,0.7)' },
+        { bg: '#22c55e', glow: '0 0 8px #22c55e, 0 0 14px rgba(34,197,94,0.7)' },
+        { bg: '#e0f2fe', glow: '0 0 8px #38bdf8, 0 0 14px rgba(56,189,248,0.85)' }
+      ];
+
+      let bulbsHTML = '';
+      for (let i = 0; i < count; i++) {
+        const c = palette[i % palette.length];
+        bulbsHTML += `
+          <div class="lfg-bulb-node">
+            <span class="lfg-bulb-socket"></span>
+            <span class="lfg-bulb-body" style="background: ${c.bg}; box-shadow: ${c.glow};"></span>
+          </div>
+        `;
+      }
+      container.innerHTML = bulbsHTML;
+
+      requestAnimationFrame(() => {
+        const nodes = container.querySelectorAll('.lfg-bulb-node');
+        const trackRect = container.getBoundingClientRect();
+        if (!nodes.length || trackRect.width === 0) return;
+
+        let points = ['0,2'];
+        nodes.forEach((node, idx) => {
+          const r = node.getBoundingClientRect();
+          const cx = (r.left - trackRect.left) + (r.width / 2);
+          const cy = idx % 2 === 0 ? 3 : 13;
+          points.push(`${cx.toFixed(1)},${cy}`);
+        });
+        points.push(`${trackRect.width.toFixed(1)},2`);
+        wire.setAttribute('points', points.join(' '));
+      });
     }
   </script>
 
@@ -546,7 +812,9 @@
       }
     }
 
+    window.addEventListener('resize', renderZigzagLights);
     document.addEventListener('DOMContentLoaded', () => {
+      renderZigzagLights();
       initLfgSnow();
     });
   </script>
